@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relato — Semente Criativa</title>
+<script>window.EMB=new URLSearchParams(location.search).has("embed");if(EMB)document.documentElement.classList.add("emb");document.documentElement.classList.add('n2')</script>
+<style>
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fontes/nunito-latin-400-normal.woff2)}@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fontes/nunito-latin-800-normal.woff2)}@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fontes/baloo-2-latin-800-normal.woff2)}@font-face{font-family:Cabin;font-weight:600;font-display:swap;src:url(fontes/cabin-latin-600-normal.woff2)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#5d6e52;font:400 16px/1.4 Nunito,sans-serif;color:#3C1D19;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vw,28px)}
+html.emb body{background:#24311fa0;animation:fu .42s ease-out both}html.emb.sai body{animation:fs .24s ease-in both}
+@keyframes fu{from{opacity:0}}@keyframes fs{to{opacity:0}}
+.win{position:relative;width:calc(var(--pw) + 2*var(--pad));max-width:100%;max-height:100%;display:flex;flex-direction:column;border-image:url(assets/jan-f1.webp) 112 fill / 70px stretch;padding:clamp(22px,3vw,30px) var(--pad) var(--pad);filter:drop-shadow(0 2px 2px rgba(40,22,8,.35)) drop-shadow(0 18px 26px rgba(20,30,15,.45));--pad:clamp(22px,3.4vw,34px)}
+.win::before{content:"";position:absolute;inset:0;border-image:url(assets/jan-c2.webp) 112 / 70px stretch;pointer-events:none}
+html.emb .win{animation:fu .42s ease-out both}html.emb.sai .win{animation:fs .24s ease-in both}
+.x{position:absolute;top:22px;right:24px;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;z-index:4}.x svg{width:100%;height:100%;overflow:visible}
+.x:hover{filter:drop-shadow(0 0 7px #ffab5c)}html:not(.tecl) .x:focus{outline:none}html.tecl .x:focus-visible{outline:3px solid #E8701E;outline-offset:3px;border-radius:50%}
+html:not(.emb) .x{display:none}
+.nm{margin:0;font:800 var(--nf,24px)/1.05 "Baloo 2",sans-serif;color:#3B2A1C}
+.vi{font:600 14px/1.2 Cabin,sans-serif;color:#6B5640}
+.src{position:absolute;width:var(--sw,66px);height:auto;rotate:6deg;z-index:3;filter:drop-shadow(-1px 2px 1.5px rgba(50,30,12,.4)) drop-shadow(-3px 5px 5px rgba(60,35,15,.22))}
+.pr{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px #3c1d1924,0 2px 6px #3c1d1926;flex:none;width:var(--prw);margin:0 auto}
+.pr img{display:block;width:100%;height:auto}
+/* gota (notch) de feltro na cor do relato, pendurada no alto da janela, com a foto dentro */
+.ft{position:absolute;border-radius:50%;overflow:hidden;z-index:3;left:50%;translate:-50% 0;width:calc(78px*var(--gs));height:calc(78px*var(--gs));top:calc(var(--nt) + (var(--cy) - 39px)*var(--gs))}.ft img{width:100%;height:100%;object-fit:cover;display:block}.ft::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 2px 4px rgba(60,30,10,.35),inset 0 0 0 1px rgba(60,30,10,.18)}
+.gota{position:absolute;left:50%;translate:-50% 0;top:calc(var(--nt) - var(--up)*var(--gs));width:calc(var(--gw)*var(--gs));height:auto;z-index:2;filter:drop-shadow(0 2px 2px rgba(50,25,8,.42)) drop-shadow(0 7px 9px rgba(50,25,8,.28))}
+.anel{position:absolute;left:50%;translate:-50% 0;z-index:3;width:calc((78px + 2*var(--at))*var(--gs));height:auto;top:calc(var(--nt) + (var(--cy) - 39px)*var(--gs) - var(--at)*var(--gs));filter:drop-shadow(0 1.5px 1.5px rgba(50,25,8,.4)) drop-shadow(0 4px 5px rgba(50,25,8,.22))}.ft{z-index:4!important}
+.faixa{display:none;position:absolute;left:16px;right:16px;top:var(--nt);height:calc(14px*var(--gs));z-index:1;background:var(--feltro) 0 0/calc(150px*var(--gs));border-radius:10px 10px 0 0;box-shadow:0 3px 3px rgba(60,30,10,.3)}
+.faixa::after{content:"";position:absolute;left:6px;right:6px;top:calc(8.6px*var(--gs) - .8px);border-top:1.7px dashed #faf6eecc}
+.n3 .faixa{display:block}
+.win{--nt:4.5px;--gs:1.22;--up:14px;margin-top:calc(var(--up)*var(--gs))}@media(max-width:599px){.win{--gs:1}}
+.n1{--gw:230px;--cy:72px;--gh:142px}.n2{--gw:330px;--cy:66px;--gh:138px}.n3{--gw:260px;--cy:86px;--gh:156px}
+.cab{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;margin:calc(var(--nt) + var(--gh)*var(--gs) - clamp(22px,3vw,30px) + 2px) 0 12px;text-align:center}
+.src{left:calc(50% + 50px*var(--gs));top:calc(var(--nt) + (var(--cy) - 70px)*var(--gs));position:absolute}
+@media(max-width:599px){.nm{--nf:21px}.src{--sw:54px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main class="win" role="dialog" aria-modal="true" aria-labelledby="nm"><button class="x" type="button" aria-label="Fechar"><svg viewBox="0 0 44 44"></svg></button>
+<div class="faixa"></div><img class="gota" alt=""><img class="anel" alt=""><div class="ft"><img alt=""></div><img class="src" alt=""><div class="cab"><h1 class="nm" id="nm"></h1><span class="vi"></span></div>
+<div class="pr" tabindex="0"><img alt=""></div></main>
+<script>
+function xsvg(k){const id='bw'+k;
+ const V={1:{r:20,d:.6,x:6.5,w:3.4,c:'#D86A28'},2:{r:20,d:.6,x:8,w:3.6,c:'#D86A28'},3:{r:20,d:.6,x:6.5,w:2.4,c:'#D86A28'},4:{r:20,d:.6,x:6.5,w:3.4,c:'#B8521A'},5:{r:20,d:.6,x:5,w:4.6,c:'#D86A28'},6:{r:20,d:.6,x:6.5,w:3.4,c:'#C95E22',deep:1}}[k];
+ const X=(s,w,c,dy=0)=>`<path d="M${22-s} ${22-s+dy}L${22+s} ${22+s+dy}M${22+s} ${22-s+dy}L${22-s} ${22+s+dy}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+ const d=V.d;
+ return `<defs><radialGradient id="${id}" cx="50%" cy="${60+8*d}%" r="${62}%" fx="50%" fy="${66+6*d}%">
+  <stop offset="0" stop-color="#f6ecd9"/><stop offset=".55" stop-color="#ecdcc0"/><stop offset=".82" stop-color="${d>1.3?'#c9ae86':'#d6bf9b'}"/><stop offset="1" stop-color="${d>1.3?'#9c7f58':'#b39a74'}"/></radialGradient>
+  <radialGradient id="${id}s" cx="50%" cy="30%" r="60%"><stop offset=".55" stop-color="#4a2c10" stop-opacity="0"/><stop offset="1" stop-color="#4a2c10" stop-opacity="${.28*d}"/></radialGradient>
+  <filter id="${id}b"><feGaussianBlur stdDeviation=".8"/></filter></defs>
+  ${V.ring?`<circle cx="22" cy="22" r="${V.r+3.5}" fill="#fbf2e3" style="filter:drop-shadow(0 1px 1px rgba(60,35,15,.35))"/>`:''}
+  <circle cx="22" cy="${22+1.2}" r="${V.r}" fill="#fffaf0" opacity=".9" filter="url(#${id}b)"/>
+  <circle cx="22" cy="22" r="${V.r}" fill="url(#${id})"/>
+  <circle cx="22" cy="22" r="${V.r}" fill="url(#${id}s)"/>
+  <g filter="url(#${id}b)" opacity="${V.deep?.8:.5}">${X(V.x,V.w+.6,'#5a3a1a',V.deep?-1.4:-1)}</g><g opacity=".8">${X(V.x,V.w+.8,'#fffaf0',1.1)}</g>${X(V.x,V.w,V.c)}`}
+/* Relatos (mesma ordem do site). Cada um usa a gota de feltro na cor do card (rg<forma><cor>.webp). print: imagem do relato; tela: 'cel' ou 'pc'; w/h: tamanho do print */
+const COR={o:'#E8701E',g:'#4F8C2B',b:'#2F8FD0',y:'#E6A817',p:'#E2457E'},SN={whatsapp:'WhatsApp',instagram:'Instagram',gmail:'e-mail'};
+const PR={whatsapp:['assets/print-cel-whatsapp.webp','cel',720,1560],instagram:['assets/print-cel-instagram.webp','cel',720,1560],gmail:['assets/print-pc-gmail.webp','pc',1600,1000]};
+const REL=[['Ana Paula','o','whatsapp'],['Ricardo M.','g','instagram'],['Juliana S.','b','gmail'],['Fernanda L.','y','instagram'],['Patrícia R.','p','whatsapp'],['Marcos e Família','g','gmail']];
+const Q=new URLSearchParams(location.search),i=Math.max(0,Math.min(REL.length-1,+Q.get('i')||0)),o=Q.get('o')||'2',[nome,k,src]=REL[i],[print,tela,pw,ph]=PR[src];
+const w=document.querySelector('.win');w.style.setProperty('--cor',COR[k]);w.style.setProperty('--feltro',`url(assets/rf-${k}.webp)`);
+const C='1',A='5';document.querySelector('.gota').src=`assets/rg3${C}${k}.webp`;document.querySelector('.anel').src=`assets/rdisco${A}.webp`;w.style.setProperty('--at',A+'px');
+document.querySelector('.ft img').src='assets/rel-foto'+(i+1)+'.jpg';document.querySelector('.ft img').alt='Foto de '+nome;document.getElementById('nm').textContent=nome;
+const s=document.querySelector('.src');s.src='assets/src2-'+src+'.webp';s.alt='Recebido pelo '+SN[src];document.querySelector('.vi').textContent='Relato recebido pelo '+SN[src];
+const im=document.querySelector('.pr img');im.src=print;im.width=pw;im.height=ph;im.alt='Print do relato de '+nome+' recebido pelo '+SN[src];
+/* a janela acompanha a largura do print: celular estreita, computador larga */
+const pr=document.querySelector('.pr');
+const larg=()=>{const bp=Math.min(28,Math.max(10,innerWidth*.03)),pad=Math.min(34,Math.max(22,innerWidth*.034)),gs=innerWidth<600?1:1.22,
+  maxw=Math.min(tela==='cel'?400:Math.min(pw,960),innerWidth-2*bp-2*pad);
+  w.style.setProperty('--pw',Math.max(maxw,0)+'px');w.style.setProperty('--prw',maxw+'px');
+  /* altura que sobra para o print, descontando o alto da janela e o rolinho da dobra */
+  const livre=innerHeight-2*bp-14*gs-pr.offsetTop-pad-4;
+  const prw=Math.max(140,Math.min(maxw,livre*pw/ph));w.style.setProperty('--prw',prw+'px')};
+larg();addEventListener('resize',larg);if(document.fonts)document.fonts.ready.then(larg);
+document.querySelector('.x svg').innerHTML=xsvg(1);
+(function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})();
+if(window.EMB){let s=0;const fecha=()=>{if(s)return;s=1;document.documentElement.classList.add('sai');setTimeout(()=>parent.postMessage({rl:'fechar'},'*'),230)};
+ document.querySelector('.x').onclick=fecha;document.addEventListener('click',e=>{if(!e.target.closest('.win'))fecha()});document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});document.querySelector('.x').focus()}
+</script></body></html>
