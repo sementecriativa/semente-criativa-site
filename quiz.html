@@ -62,7 +62,7 @@ header button[aria-pressed=true]{background:#B84A12;border-color:#B84A12;color:#
 .btn.hov .lt{transform:scale(1.1) rotate(-8deg)}
 .btn.o{--gc:#ff7a2a}
 /* "Criar com a Cecília": bate como um coração (tum-tum) e o laranja acende na mesma batida */
-.bate .btn{animation:coracao 2.8s ease-in-out infinite}
+.bate .btn,.fm .ir .btn{animation:coracao 2.8s ease-in-out infinite}.fm .ir.des .btn{animation:none}
 .bate.quieto .btn{animation:none}
 .bate .bx{position:relative;display:flex;z-index:1}   /* só o botão bate; a foto é irmã dele e fica parada */
 .bate .btn .ct{white-space:nowrap}
@@ -71,7 +71,7 @@ header button[aria-pressed=true]{background:#B84A12;border-color:#B84A12;color:#
  12%{scale:1.085;filter:drop-shadow(0 1.5px 1px rgba(40,22,8,.5)) drop-shadow(0 6px 6px rgba(60,35,15,.18)) drop-shadow(0 0 16px #ff8a24) brightness(1.13)}
  22%{scale:1.015;filter:drop-shadow(0 1.5px 1px rgba(40,22,8,.5)) drop-shadow(0 6px 6px rgba(60,35,15,.18)) drop-shadow(0 0 6px #ff7a1aaa) brightness(1.03)}
  32%{scale:1.055;filter:drop-shadow(0 1.5px 1px rgba(40,22,8,.5)) drop-shadow(0 6px 6px rgba(60,35,15,.18)) drop-shadow(0 0 12px #ff8a24) brightness(1.09)}}
-@media(prefers-reduced-motion:reduce){.bate .btn{animation:none}}
+@media(prefers-reduced-motion:reduce){.bate .btn,.fm .ir .btn{animation:none}}
 /* polaroid da Cecília com a borboleta (as mesmas peças da página principal) */
 .pola{position:absolute;width:var(--pw);aspect-ratio:600/675;background:#F7F4EC url(assets/pol2.webp) 0 0/100% 100% no-repeat;rotate:var(--pr);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .22s cubic-bezier(.3,1.5,.5,1);box-shadow:0 1px 1px rgba(40,25,10,.25),-2px 4px 5px rgba(50,30,10,.35),-5px 9px 12px rgba(50,30,10,.22)}
 .pola>img{position:absolute;left:4.3%;top:3.9%;width:91.4%;height:81.2%;object-fit:cover;object-position:50% 30%;filter:saturate(.95)}
@@ -91,6 +91,48 @@ header button[aria-pressed=true]{background:#B84A12;border-color:#B84A12;color:#
 .pos1 .btn .ct{padding-right:calc(var(--h)*1.2);padding-left:calc(var(--h)*.12)}
 /* agradecimento: foto maior em cima, com o botão prendendo a parte de baixo */
 .pos3 .pola{--pw:calc(var(--h)*2.05);--pr:-3deg;left:50%;margin-left:calc(var(--h)*-1.025);bottom:calc(var(--h)*.68);z-index:0}
+/* início: nome, e-mail e consentimento, dentro da cor */
+.fm{display:grid;gap:calc(var(--fh)*.17);text-align:left;margin:0}
+.fm label.c{display:grid;gap:2px;font:600 var(--fl)/1.25 Cabin,sans-serif}
+.fm .rt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:1.3em;text-shadow:0 1px 1px #0000004d}
+.fm .er{font:700 .92em/1.3 Cabin,sans-serif;font-style:normal;color:#C4480C;background:#FDF3E6;border-radius:99px;padding:0 .6em;text-shadow:none;white-space:nowrap}
+.fm .er:empty{display:none}
+.fm .cp{position:relative;display:flex;height:var(--fh);border-radius:calc(var(--fh)*.5);background:#FDF3E6;color:#3C1D19;box-shadow:inset 0 3px 5px rgba(60,30,10,.42),inset 0 -1px 1px #fff,0 1.5px 0 #ffffff4d;overflow:hidden}
+.fm .cp input{flex:1;min-width:0;border:0;background:none;outline:none;padding:0 calc(var(--fh)*.42);font:600 max(16px,calc(var(--fh)*.4))/1.2 Cabin,sans-serif;color:inherit}
+.fm .cp input::placeholder{color:#8B847D;opacity:1;font-weight:400}
+.fm .cp:focus-within{box-shadow:inset 0 3px 5px rgba(60,30,10,.35),0 0 0 3px #FFE3BF}
+.fm .ok{position:relative;flex:none;align-self:center;width:22px;height:22px;margin-right:calc(var(--fh)*.26);border-radius:50%;box-shadow:inset 0 0 0 2px #DCC6AA;transition:background .2s,box-shadow .2s}   /* vazio = contorno; certo = OK verde; errado = X vermelho */
+.fm .ok::before,.fm .ok::after{content:"";position:absolute;left:50%;top:50%;scale:0;transition:scale .25s cubic-bezier(.3,1.9,.5,1)}
+.fm .certo .ok{background:#3F8F1E;box-shadow:0 1px 2px #0004}
+.fm .certo .ok::after{width:10px;height:5px;border:solid #fff;border-width:0 0 3px 3px;translate:-50% calc(-50% - 1.5px);rotate:-45deg;scale:1}
+.fm .ruim .ok{background:#D3261C;box-shadow:0 1px 2px #0004}
+.fm .ruim .ok::before,.fm .ruim .ok::after{width:12px;height:3px;border-radius:2px;background:#fff;translate:-50% -50%;scale:1}.fm .ruim .ok::before{rotate:45deg}.fm .ruim .ok::after{rotate:-45deg}
+.fm .cp input{padding-right:6px}.fm .dd+input{padding-left:9px}
+.pais{flex:none;display:inline-block;width:24px;height:18px;border-radius:3px;background:url(assets/bandeiras.webp) 0 0/384px auto no-repeat;box-shadow:0 0 0 1px #0002}
+.fm .dd{display:flex;align-items:center;gap:6px;padding:0 7px 0 calc(var(--fh)*.36);border:0;border-right:2px dashed #D9B48C;background:none;color:inherit;font:700 max(15px,calc(var(--fh)*.36))/1 Cabin,sans-serif;white-space:nowrap;cursor:pointer}
+.fm .dd::after{content:"";width:7px;height:7px;border:solid #C4480C;border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -2px;margin:0 3px}
+.fm .dd:hover,.fm .dd:focus-visible,.fm .dd[aria-expanded=true]{background:#FFE3BF;outline:none}
+/* lista de países */
+#paises{position:absolute;z-index:40;display:flex;flex-direction:column;width:min(340px,calc(100% - 24px));border-radius:18px;background:#FDF3E6;color:#3C1D19;box-shadow:0 2px 3px #0005,0 16px 34px #0008;overflow:hidden;font:600 16px/1.2 Cabin,sans-serif}
+#paises[hidden]{display:none}
+#paises input{flex:none;margin:10px;height:42px;border:0;border-radius:21px;padding:0 16px;font:600 16px Cabin,sans-serif;color:inherit;background:#fff;box-shadow:inset 0 2px 4px rgba(60,30,10,.35);outline:none}
+#paises input:focus-visible{box-shadow:inset 0 2px 4px rgba(60,30,10,.3),0 0 0 3px #FFB067}
+#paises ul{margin:0;padding:0 6px 8px;list-style:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#E8701E #0000}
+#paises li{display:flex;align-items:center;gap:11px;min-height:42px;padding:4px 10px;border-radius:10px;cursor:pointer}
+#paises li b{margin-left:auto;font-weight:600;color:#7A5A48}
+#paises li.at,#paises li:hover{background:#FFE3BF}#paises li[aria-selected=true]{font-weight:700}
+#paises .nada{cursor:default;color:#7A5A48;background:none}
+.fm .k{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:center;cursor:pointer;font:600 var(--fl)/1.22 Cabin,sans-serif;min-height:40px;text-shadow:0 1px 1px #0000004d;transition:opacity .28s}
+.fm .k input{position:absolute;opacity:0;width:30px;height:30px;margin:0;cursor:pointer}
+.fm .k i{width:30px;height:30px;border-radius:9px;background:#FDF3E6;box-shadow:inset 0 3px 4px rgba(60,30,10,.42),0 1.5px 0 #ffffff4d;display:grid;place-items:center}
+.fm .k i::after{content:"";width:15px;height:8px;border:solid #1F6FE5;border-width:0 0 4.5px 4.5px;border-radius:2px;translate:0 -2px;rotate:-45deg;scale:0;transition:scale .22s cubic-bezier(.3,1.8,.5,1)}
+.fm .k input:checked+i::after{scale:1}.fm .k input:focus-visible+i{box-shadow:inset 0 3px 4px rgba(60,30,10,.42),0 0 0 3px #FFE3BF}
+.fm .ruim .cp,.fm .k.ruim i{box-shadow:inset 0 3px 5px rgba(60,30,10,.35),0 0 0 3.5px #FF7A1A}
+.fm .k.ruim b{color:#C4480C;background:#FDF3E6;box-shadow:0 0 0 5px #FDF3E6;border-radius:6px;text-shadow:none}.fm .k b{font-weight:inherit}.fm .lp{color:#FFE08A;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.fm .k.ruim .lp{color:#C4480C}
+.fm .ir{justify-self:center;margin-top:2px;transition:opacity .28s}.fm .ir .btn{transition:filter .3s,opacity .3s}
+.fm .ir.des{cursor:not-allowed}.fm .ir.des .btn{pointer-events:none;filter:grayscale(.75) brightness(.92);opacity:.6}
+/* depois de começar: os dados ficam na cor; só somem o aceite e o botão */
+.ct0.feita.ini .it{opacity:1}.ct0.feita.ini :is(.k,.ir){opacity:0}
 /* tela de agradecimento */
 .qb p{margin:.5em 0 0;font:600 calc(var(--fq)*.74)/1.25 Cabin,sans-serif;text-wrap:balance}
 /* ===== cards iguais aos de "Nossos materiais" da página principal (mesmas peças e medidas) ===== */
@@ -115,7 +157,7 @@ header button[aria-pressed=true]{background:#B84A12;border-color:#B84A12;color:#
 </style></head><body>
 <main id="palco"><div id="pop" class="l1" role="dialog" aria-modal="true" aria-label="Quiz: encontre seu jogo ideal">
 <div id="cam"><div class="somb"></div><div id="giro"><img src="assets/roleta.webp" alt=""></div><img id="miolo" src="assets/miolo.webp" alt="Semente Criativa"><img id="pont" src="assets/ponteiro.png" alt=""></div>
-<span id="redondos"></span>
+<span id="redondos"></span><div id="paises" hidden><input type="text" placeholder="Buscar país" aria-label="Buscar país" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pl"><ul id="pl" role="listbox" aria-label="Países"></ul></div>
 </div></main><div id="carr" role="status">Preparando a roleta…</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="fxdefs"></defs></svg>
 <script>
@@ -212,7 +254,39 @@ const Q=[
  {t:'Com quem você gostaria de compartilhar momentos de brincadeira?',o:[['Com meus filhos',{vinculos:1,conversar:1}],['Com meus netos ou avós',{geracoes:2,memorias:1}],['Com outras pessoas da família',{vinculos:1,memorias:1}],['Com amigos ou pessoas próximas',{conversar:2}],['Com alunos ou grupos que acompanho',{imaginar:1,fazer:1}],['Ainda não sei, quero descobrir',{}]]},
  {t:'O que vocês gostariam de viver mais juntos?',o:[['Conversar e se conhecer melhor',{conversar:3}],['Relembrar histórias e pessoas queridas',{memorias:3}],['Inventar, imaginar e criar',{imaginar:3}],['Fazer algo com as mãos, lado a lado',{fazer:3}]]},
  {t:'Quanto tempo costuma caber na rotina para brincar?',o:[['Uns minutinhos, entre uma coisa e outra',{conversar:1}],['Meia hora tranquila',{}],['Uma tarde sem pressa',{fazer:1,imaginar:1}],['Varia bastante',{}]]}];
-const P=[['Jogo das Perguntas',['conversar','vinculos','geracoes'],'abre conversas leves e cheias de descobertas sobre quem está ao lado','cg','k-perguntas','Cartas do Jogo das Perguntas','Jogo das<br>Perguntas'],['Memória Nossa Família',['memorias','vinculos','geracoes'],'transforma fotos queridas em brincadeira e puxa histórias de família','co','k-memoria','Peças de memória com fotos de família','Memória<br>Nossa Família'],['1000 Histórias',['imaginar','conversar'],'convida todo mundo a inventar e contar histórias juntos','cb','p-historias','Sacola de retalhos com estrela para inventar histórias','1000<br>Histórias'],['Alinhavos',['fazer','vinculos'],'é um fazer manual tranquilo, lado a lado, no ritmo de cada um','cy','p-alinhavos','Cartões de feltro com propostas de alinhavo','Alinhavos']];
+const P=[['Jogo das Perguntas',['conversar','vinculos','geracoes'],'abre conversas leves e cheias de descobertas sobre quem está ao lado','cg','k-perguntas','Caixa do Jogo das Perguntas com a sacolinha de tecido xadrez','Jogo das<br>Perguntas'],['Jogo da Memória Nossa Família',['memorias','vinculos','geracoes'],'transforma fotos queridas em brincadeira e puxa histórias de família','co','k-memoria','Cartas do Jogo da Memória com fotos de família','Jogo da Memória<br>Nossa Família'],['1000 Histórias em 1 Sacola',['imaginar','conversar'],'convida todo mundo a inventar e contar histórias juntos','cb','k-historias','Peças do 1000 Histórias em 1 Sacola na mão, ao lado da mini sacolinha','1000 Histórias<br>em 1 Sacola'],['Kit Alinhavos Frutas ou Animais',['fazer','vinculos'],'é um fazer manual tranquilo, lado a lado, no ritmo de cada um','cy','k-alinhavos','Avó e neto alinhavando peças de frutas com cadarço','Kit Alinhavos<br>Frutas ou Animais']];
+/* ---------- dados da pessoa, gravação e WhatsApp ---------- */
+const GRAVA='https://lqmrofasqklhssndxqep.supabase.co/functions/v1/quiz-pedido';   /* endereço da função no Supabase; vazio = prévia (nada é enviado) */
+const ZAP='5511996473791';   /* WhatsApp provisório da Cecília (20/12/2026) */
+const ACEITE='Concordo que estes dados sejam utilizados pela Semente Criativa para conversar comigo sobre a criação deste jogo.';
+/* países: sigla + DDI (os mais prováveis primeiro, depois em ordem alfabética) */
+const DDI='BR55 PT351 US1 AR54 UY598 PY595 CL56 ES34 IT39 FR33 DE49 GB44 IE353 CH41 JP81 CA1 AO244 MZ258 CV238 AF93 ZA27 AL355 AD376 SA966 DZ213 AM374 AU61 AT43 AZ994 BS1 BD880 BB1 BH973 BE32 BZ501 BJ229 BY375 BO591 BA387 BW267 BN673 BG359 BF226 BI257 BT975 CM237 KH855 QA974 KZ7 TD235 CN86 CY357 CO57 KM269 CG242 CD243 KP850 KR82 CI225 CR506 HR385 CU53 DK45 DJ253 DM1 EG20 SV503 AE971 EC593 ER291 SK421 SI386 EE372 SZ268 ET251 FJ679 PH63 FI358 GA241 GM220 GH233 GE995 GI350 GD1 GR30 GL299 GP590 GT502 GY592 GF594 GN224 GQ240 GW245 HT509 HN504 HK852 HU36 YE967 IN91 ID62 IQ964 IR98 IS354 IL972 JM1 JO962 KI686 KW965 LA856 LS266 LV371 LB961 LR231 LY218 LI423 LT370 LU352 MO853 MK389 MG261 MY60 MW265 MV960 ML223 MT356 MA212 MQ596 MU230 MR222 MX52 MM95 FM691 MD373 MC377 MN976 ME382 NA264 NR674 NP977 NI505 NE227 NG234 NO47 NC687 NZ64 OM968 NL31 PW680 PA507 PG675 PK92 PE51 PF689 PL48 PR1 KE254 KG996 CF236 CZ420 DO1 RE262 RO40 RW250 RU7 WS685 SM378 LC1 KN1 ST239 VC1 SC248 SN221 SL232 RS381 SG65 SY963 SO252 LK94 SD249 SS211 SE46 SR597 TH66 TW886 TJ992 TZ255 TL670 TG228 TO676 TT1 TN216 TM993 TR90 TV688 UA380 UG256 UZ998 VU678 VA39 VE58 VN84 ZM260 ZW263 PS970 XK383 CW599 AW297'.split(' ').map(x=>[x.slice(0,2),x.slice(2)]),NP=(()=>{let d;try{d=new Intl.DisplayNames(['pt-BR'],{type:'region'})}catch(e){}return s=>d&&d.of(s)||s})();
+const PAISES=[...DDI.slice(0,19),...DDI.slice(19).sort((a,b)=>NP(a[0]).localeCompare(NP(b[0]),'pt'))],ddi=s=>DDI.find(x=>x[0]===s)[1];
+const bandeira=s=>{const i=DDI.findIndex(x=>x[0]===s);return `<i class="pais" style="background-position:-${i%16*24}px -${(i/16|0)*18}px"></i>`};
+/* quantidade de números e formato de cada país: libphonenumber-js (licença MIT), em assets/telefone.js */
+const TL=()=>window.libphonenumber,EXE={"AC":"40123","AD":"312345","AE":"501234567","AF":"701234567","AG":"2684641234","AI":"2642351234","AL":"672123456","AM":"77123456","AO":"923123456","AR":"91123456789","AS":"6847331234","AT":"664123456","AU":"412345678","AW":"5601234","AX":"412345678","AZ":"401234567","BA":"61123456","BB":"2462501234","BD":"1812345678","BE":"450001234","BF":"70123456","BG":"43012345","BH":"36001234","BI":"79561234","BJ":"0195123456","BL":"690001234","BM":"4413701234","BN":"7123456","BO":"71234567","BQ":"3181234","BR":"11961234567","BS":"2423591234","BT":"17123456","BW":"71123456","BY":"294911911","BZ":"6221234","CA":"5062345678","CC":"412345678","CD":"991234567","CF":"70012345","CG":"061234567","CH":"781234567","CI":"0123456789","CK":"71234","CL":"221234567","CM":"671234567","CN":"13123456789","CO":"3211234567","CR":"83123456","CU":"51234567","CV":"9911234","CW":"95181234","CX":"412345678","CY":"96123456","CZ":"601123456","DE":"15123456789","DJ":"77831001","DK":"34412345","DM":"7672251234","DO":"8092345678","DZ":"551234567","EC":"991234567","EE":"51234567","EG":"1001234567","EH":"650123456","ER":"7123456","ES":"612345678","ET":"911234567","FI":"412345678","FJ":"7012345","FK":"51234","FM":"3501234","FO":"211234","FR":"612345678","GA":"06031234","GB":"7400123456","GD":"4734031234","GE":"555123456","GF":"694201234","GG":"7781123456","GH":"231234567","GI":"57123456","GL":"221234","GM":"3012345","GN":"601123456","GP":"690001234","GQ":"222123456","GR":"6912345678","GT":"51234567","GU":"6713001234","GW":"955012345","GY":"6091234","HK":"51234567","HN":"91234567","HR":"921234567","HT":"34101234","HU":"201234567","ID":"812345678","IE":"850123456","IL":"502345678","IM":"7924123456","IN":"8123456789","IO":"3801234","IQ":"7912345678","IR":"9123456789","IS":"6111234","IT":"3123456789","JE":"7797712345","JM":"8762101234","JO":"790123456","JP":"9012345678","KE":"712123456","KG":"700123456","KH":"91234567","KI":"72001234","KM":"3212345","KN":"8697652917","KP":"1921234567","KR":"1020000000","KW":"50012345","KY":"3453231234","KZ":"7710009998","LA":"2023123456","LB":"71123456","LC":"7582845678","LI":"660234567","LK":"712345678","LR":"770123456","LS":"50123456","LT":"61234567","LU":"628123456","LV":"21234567","LY":"912345678","MA":"650123456","MC":"612345678","MD":"62112345","ME":"60123456","MF":"690001234","MG":"321234567","MH":"2351234","MK":"72345678","ML":"65012345","MM":"92123456","MN":"88123456","MO":"66123456","MP":"6702345678","MQ":"696201234","MR":"22123456","MS":"6644923456","MT":"96961234","MU":"52512345","MV":"7712345","MW":"991234567","MX":"2221234567","MY":"123456789","MZ":"821234567","NA":"811234567","NC":"751234","NE":"93123456","NF":"381234","NG":"8021234567","NI":"81234567","NL":"612345678","NO":"40612345","NP":"9841234567","NR":"5551234","NU":"8884012","NZ":"211234567","OM":"92123456","PA":"61234567","PE":"912345678","PF":"87123456","PG":"70123456","PH":"9051234567","PK":"3012345678","PL":"512345678","PM":"551234","PR":"7872345678","PS":"599123456","PT":"912345678","PW":"6201234","PY":"961456789","QA":"33123456","RE":"692123456","RO":"712034567","RS":"601234567","RU":"9123456789","RW":"720123456","SA":"512345678","SB":"7421234","SC":"2510123","SD":"911231234","SE":"701234567","SG":"81234567","SH":"51234","SI":"31234567","SJ":"41234567","SK":"912123456","SL":"25123456","SM":"66661212","SN":"701234567","SO":"71123456","SR":"7412345","SS":"977123456","ST":"9812345","SV":"70123456","SX":"7215205678","SY":"944567890","SZ":"76123456","TA":"8999","TC":"6492311234","TD":"63012345","TG":"90112345","TH":"812345678","TJ":"917123456","TK":"7290","TL":"77212345","TM":"66123456","TN":"20123456","TO":"7715123","TR":"5012345678","TT":"8682911234","TV":"901234","TW":"912345678","TZ":"621234567","UA":"501234567","UG":"712345678","US":"2015550123","UY":"94231234","UZ":"912345678","VA":"3123456789","VC":"7844301234","VE":"4121234567","VG":"2843001234","VI":"3406421234","VN":"912345678","VU":"5912345","WF":"821234","WS":"7212345","XK":"43201234","YE":"712345678","YT":"639012345","ZA":"711234567","ZM":"955123456","ZW":"712345678"};
+const formata=(p,d)=>{if(p==='BR'){const r=d.slice(2),c=r.length>8?5:4;return d.length<3?(d&&'('+d):`(${d.slice(0,2)}) ${r.slice(0,c)}${r.length>c?'-'+r.slice(c):''}`}
+ return TL()?new (TL().AsYouType)(p).input(d):d.replace(/(\d{3})(?=\d)/g,'$1 ').trim()};
+const exemplo=p=>p==='BR'?'(11) 91234-5678':formata(p,String(EXE[p]||''))||'Número com código de área';
+const maxTel=p=>p==='BR'?11:16-ddi(p).length;
+const numero=()=>{try{return TL()&&TL().parsePhoneNumberFromString(dados.tel,dados.pais)}catch(e){}};
+const limpo=()=>({nome:'',pais:'BR',tel:'',email:'',ok:false});let dados=limpo(),pedido=null,gravado='',fila=Promise.resolve();
+/* Brasil: DDD + 8 ou 9 números (há celulares e WhatsApp sem o nono dígito); outros países: quantidade válida de cada um */
+const telOk=()=>{const {pais:p,tel:d}=dados;if(p==='BR')return /^[1-9][1-9](9\d{8}|[2-9]\d{7})$/.test(d);if(!TL())return d.length>=6&&d.length<=maxTel(p);const n=numero();return !!n&&n.isPossible()};
+const telTexto=()=>{const n=dados.pais!=='BR'&&numero();return n?n.formatInternational():`+${ddi(dados.pais)} ${formata(dados.pais,dados.tel)}`};
+const falta={nome:()=>/\S{2,}\s+\S+/.test(dados.nome.trim())?'':dados.nome.trim()?'Nome e sobrenome':'Obrigatório',tel:()=>telOk()?'':dados.tel?(dados.pais==='BR'?'DDD + número':'Confira o número'):'Obrigatório',email:()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(dados.email.trim())?'':dados.email.trim()?'Confira o e-mail':'Obrigatório',ok:()=>dados.ok?'':'marque'};
+const completo=()=>Object.values(falta).every(f=>!f());
+/* ao terminar: grava uma linha; se a pessoa corrigir algo, atualiza a mesma linha */
+function salvar(){const r=resp.map((x,i)=>({pergunta:Q[i].t,resposta:Q[i].o[x][0]})),c={nome:dados.nome.trim().replace(/\s+/g,' '),telefone:telTexto(),email:dados.email.trim(),aceite:ACEITE,respostas:r},j=JSON.stringify(c);if(j===gravado)return;
+ const novo=!gravado;gravado=j;pedido=pedido||{id:crypto.randomUUID(),segredo:crypto.randomUUID()+crypto.randomUUID()};
+ if(!GRAVA)return;
+ const corpo=JSON.stringify({...pedido,...c});
+ fila=fila.then(async()=>{for(let i=0;i<3;i++){try{const x=await fetch(GRAVA,{method:'POST',headers:{'Content-Type':'application/json'},body:corpo,keepalive:true});if(x.ok||x.status<500)return}catch(e){}await new Promise(z=>setTimeout(z,1500*(i+1)))}})}
+/* sempre pelo endereço api.whatsapp.com: no wa.me o emoji vira um ponto de interrogação */
+const COM=['com meus filhos','com meus netos ou avós','com a minha família','com amigos e pessoas próximas','com os alunos ou grupos que acompanho'];
+function zap(){const n=dados.nome.replace(/[*_~`\n]/g,' ').replace(/\s+/g,' ').trim(),c=COM[resp[0]];
+ return `https://api.whatsapp.com/send?phone=${ZAP}&text=`+encodeURIComponent(`Olá, Cecília! Tudo bem? 🌱\n\n${n?`Meu nome é *${n}*. `:''}Acabei de responder o Quiz no site e gostaria de *criar um jogo com a Semente Criativa*${c?` para brincar *${c}*.`:'. Ainda estou descobrindo com quem vou brincar.'}\n\nPodemos conversar sobre isso?`)}
+const IX=k=>(k+4)%4;   /* -1 = início (verde), depois as perguntas */
 const COR=['am','az','la','ve'],ANG=[-45,45,135,225];   /* a cada resposta vem a próxima cor, no sentido do relógio */
 const AR=[3,3.6,4.2,4.9,5.8,7];   /* comprimentos prontos: o botão nunca é esticado */
 const $=i=>document.getElementById(i),palco=$('palco'),pop=$('pop'),cam=$('cam'),giro=$('giro'),pont=$('pont');
@@ -239,7 +313,7 @@ const img=(m,ar)=>`url(assets/b-${m}-${ar}.webp)`;   /* n = feltro do ponteiro; 
 const bt=(m,ar,h,txt,dados,letra,seta=m!=='o')=>`<button class="btn noar ${m}" style="--h:${h.toFixed(1)}px;--ar:${ar};--img:${img(m,ar)}" ${dados}>${letra?`<span class="lt"><i>${letra}</i></span>`:''}<span class="t">${txt}</span>${letra||!seta?'':`<img class="seta" src="assets/i4-ca.png" alt="">`}</button>`;
 function pinta(b,m){b.classList.remove('n','g');b.classList.add(m);b.style.setProperty('--img',img(m,b.style.getPropertyValue('--ar').trim()))}
 function redondos(){const m='n',h=$('volta')?$('volta').hidden:true;
- $('redondos').innerHTML=[['volta','Voltar à pergunta anterior','i4-ca'],['fecha','Fechar o quiz','x-ca']].map(([i,l,g])=>`<button class="btn noar rd ${m}" id="${i}" aria-label="${l}" style="--ar:1;--img:${img(m,1)}"><img src="assets/${g}.png" alt=""></button>`).join('');
+ $('redondos').innerHTML=[['volta','Voltar à pergunta anterior','i4-ca'],['fecha','Fechar o quiz','x-ca']].map(([i,l,g])=>`<button class="btn noar rd ${m}" id="${i}" aria-label="${l}" type="button" style="--ar:1;--img:${img(m,1)}"><img src="assets/${g}.png" alt=""></button>`).join('');
  $('volta').hidden=h;$('redondos').querySelectorAll('.btn').forEach(feltro)}
 /* [x, altura, proporção, altura do botão] em frações do raio, a partir do centro */
 function lugares(n){
@@ -248,8 +322,19 @@ function lugares(n){
 const itC=(p,c,d='')=>it(p,'o','Criar com a Cecília','data-c="1" '+d,'bate '+c).replace(/<div class="it ([^"]*)" style="/,`<div class="it $1" style="--h:${(p[3]*R).toFixed(1)}px;`).replace('<button',POLA+'<span class="bx"><button').replace('</button>','</button></span>');
 const it=([x,y,a,h],m,txt,d,c='',l='')=>`<div class="it ${c}${l&&x<0?' dir':''}" style="left:${x*R}px;top:${-y*R}px">${bt(m,a,h*R,txt,d,l)}</div>`;
 function html(k){const q=(w,y)=>`<div class="qb" style="left:0;top:${-y*R}px;width:${w}px">`,lw=cel?W-40:R*.80;
+ if(k<0)return inicio(q,lw);
  if(k<Q.length){const L=lugares(Q[k].o.length),m='n';return q(lw,cel?.80:.782)+`<span class="nq" role="img" aria-label="Pergunta ${k+1} de ${Q.length}"><b>${k+1}</b> de <b class="z">${Q.length}</b></span><h2 tabindex="-1">${Q[k].t}</h2></div>`+Q[k].o.map((o,i)=>it(L[i],resp[k]===i?'g':m,o[0],`data-i="${i}"`,resp[k]===i?'s':'','ABCDEFGH'[i])).join('')}
  return fase?sugestoes(q):final(q,lw)}
+function inicio(q,lw){const fh=cel?Math.max(40,Math.min(48,H*.056)):Math.max(34,Math.min(46,R*.066)),fl=cel?15:Math.max(13.5,Math.min(16.5,R*.025)),w=cel?Math.min(W-48,R*.9):R*.66,e=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+ const L=(n,r,c)=>`<label class="c ${falta[n]()?'':'certo'}" data-l="${n}"><span class="rt"><span>${r}</span><em class="er" id="er-${n}"></em></span><span class="cp">${c}<i class="ok" aria-hidden="true"></i></span></label>`,A=n=>`name="${n}" aria-required="true" aria-describedby="er-${n}"`;
+ return q(lw,.8)+`<h2 tabindex="-1">Antes de começar, conte para a gente quem é você!</h2></div><div class="it" style="left:0;top:${-(cel?.57:.475)*R}px;width:${w}px"><form class="fm" novalidate style="--fh:${fh}px;--fl:${fl}px">`
+ +L('nome','Nome completo',`<input type="text" ${A('nome')} autocomplete="name" autocapitalize="words" maxlength="120" placeholder="Ex.: Maria da Silva" value="${e(dados.nome)}">`)
+ +L('tel','Celular com DDD',`<button type="button" class="dd" aria-haspopup="listbox" aria-expanded="false" aria-label="País: ${NP(dados.pais)}, +${ddi(dados.pais)}">${bandeira(dados.pais)}<span>+${ddi(dados.pais)}</span></button><input type="tel" ${A('tel')} inputmode="tel" autocomplete="tel-national" maxlength="24" placeholder="${exemplo(dados.pais)}" value="${formata(dados.pais,dados.tel)}">`)
+ +L('email','E-mail',`<input type="email" ${A('email')} autocomplete="email" inputmode="email" maxlength="160" placeholder="Ex.: maria@email.com" value="${e(dados.email)}">`)
+ +`<label class="k" data-l="ok"><input type="checkbox" name="ok" aria-required="true" ${dados.ok?'checked':''}><i></i><b>${ACEITE} <a href="politica.html" data-politica class="lp">Ler a política de privacidade</a></b></label><span class="ir ${completo()?'':'des'}">${bt('o',3.6,fh*1.12,'Começar',`data-e="1" type="submit" aria-disabled="${!completo()}"`,'')}</span></form></div>`}
+/* quais: lista de campos para mostrar o aviso; sem lista, só apaga os avisos que já foram corrigidos */
+function erros(f,quais=[]){let pri=null;for(const n of ['nome','tel','email','ok']){const m=falta[n](),L=f.querySelector(`[data-l=${n}]`),i=f.elements[n];L.classList.toggle('certo',!m);if(m&&!quais.includes(n)&&!L.classList.contains('ruim'))continue;L.classList.toggle('ruim',!!m);i.setAttribute('aria-invalid',!!m);const r=L.querySelector('.er');if(r)r.textContent=m;if(m&&!pri)pri=i}
+ const c=completo();f.querySelector('.ir').classList.toggle('des',!c);f.querySelector('.ir .btn').setAttribute('aria-disabled',!c);return pri}
 /* jogos que combinam com as respostas, do mais para o menos parecido (sem limite de quantidade) */
 function combina(){const sc={};resp.forEach((r,i)=>Object.entries(Q[i].o[r][1]).forEach(([a,b])=>sc[a]=(sc[a]||0)+b));
  const l=P.map(p=>[p,p[1].reduce((s,t)=>s+(sc[t]||0),0)]).sort((a,b)=>b[1]-a[1]);return (forca?l.slice(0,forca):l.filter(x=>x[1]>=3)).map(x=>x[0])}
@@ -265,7 +350,7 @@ function sugestoes(q){const rk=combina(),n=rk.length,z=n>2?Zr:1;
  const cabe=k=>arruma(k,cel?(W-24)/z:Math.min(R*.94,(W-44)/z),R*(cel?.768:.765)-base,g,R*.27),alt=a=>a.l*a.w*322/220+(a.l-1)*g;
  if(n>2){A=cabe(n);const sobe=Math.max(0,alt(cabe(3))-alt(A));base+=sobe;yb+=sobe/R}else A={c:n,l:1,w:cel?Math.min((W-48)/2,R*.27):Math.min(R*.295,300)};
  const w=A.w,hc=w*322/220;
- const cards=rk.map((p,i)=>{const l=Math.floor(i/A.c),nl=Math.min(A.c,n-l*A.c),x=(i%A.c-(nl-1)/2)*(w+g),y=base+(A.l-1-l)*(hc+g)+hc/2;return `<div class="it" style="left:${x}px;top:${-y}px;width:${w}px"><button class="mc ${p[3]}" data-j="${p[0]}" aria-label="${p[0]}. Porque ${p[2]}."><span class="mcbg"></span><span class="art2"><img src="assets/${p[4]}.jpg" alt="${p[5]}"><span class="ph">Ilustrativa</span></span><span class="lab"><span>${p[6]}</span></span><span class="pq"><span>Porque ${p[2]}.</span></span></button></div>`}).join('');
+ const cards=rk.map((p,i)=>{const l=Math.floor(i/A.c),nl=Math.min(A.c,n-l*A.c),x=(i%A.c-(nl-1)/2)*(w+g),y=base+(A.l-1-l)*(hc+g)+hc/2;return `<div class="it" style="left:${x}px;top:${-y}px;width:${w}px"><button class="mc ${p[3]}" data-j="${p[0]}" aria-label="${p[0]}. Porque ${p[2]}."><span class="mcbg"></span><span class="art2"><img src="assets/${p[4]}-c.jpg" alt="${p[5]}"></span><span class="lab"><span>${p[6]}</span></span><span class="pq"><span>Porque ${p[2]}.</span></span></button></div>`}).join('');
  return q(cel?(W-36)/z:R*.86,.8)+`<span class="nq">Sugestões para vocês</span><h2 tabindex="-1" style="font-size:calc(var(--fq)*${n?.72:.95}${n>2&&cel?'/'+(z*.94).toFixed(3):''})">${t}</h2></div>`+cards+itC([0,n?yb:.5,4.9,bh/R],'pos1')}
 /* foto com o canto cortado por dentro da costura, como na página principal */
 const SNIP={cg:['tr',44],cb:['tl',34]};
@@ -282,9 +367,12 @@ function ajusta(c){c.querySelectorAll('.btn').forEach(b=>{feltro(b);const h=pars
  /* todas as respostas da mesma pergunta com a mesma letra */
  const r=[...c.querySelectorAll('.btn[data-i]')];if(r.length){const m=Math.max(cel?14:13,Math.min(...r.map(b=>parseFloat(b.style.fontSize))));r.forEach(b=>b.style.fontSize=Math.min(m+1.5,parseFloat(b.style.fontSize))+'px')}
  /* a pergunta ocupa só o espaço livre entre a costura de cima e o primeiro botão */
- const q=c.querySelector('.qb'),h=q.querySelector('h2'),b0=c.querySelector('.it'),ext=R*(+(b0.querySelector('[data-ext]')?.dataset.ext)||0),alto=R*(c.querySelector('[data-ext]')?(cel?.885:.86):cel?.89:.905),pp=q.querySelector('p'),base=-parseFloat(b0.style.top)+b0.offsetHeight/2+ext+Math.max(7,R*.014)+(c.querySelector('.pos3')?(cel?24:12):0);   /* espaço para a borboleta não cobrir o texto */
+ const q=c.querySelector('.qb'),h=q.querySelector('h2'),b0=c.querySelector('.it'),ext=R*(+(b0.querySelector('[data-ext]')?.dataset.ext)||0),alto=R*(c.querySelector('[data-ext]')?(cel?.885:.86):cel?.89:.905),pp=q.querySelector('p');let base=-parseFloat(b0.style.top)+b0.offsetHeight/2+ext+Math.max(7,R*.014)+(c.querySelector('.pos3')?(cel?24:12):0);   /* espaço para a borboleta não cobrir o texto */
+ if(+c.dataset.k<0){const F=c.querySelector('.fm');let v=parseFloat(F.style.getPropertyValue('--fh')),g=parseFloat(getComputedStyle(h).fontSize);
+  while(R*.17+b0.offsetHeight+q.offsetHeight+R*.014+18>alto&&(v>33||g>16)){if(g>16){g-=.5;h.style.fontSize=g+'px'}if(v>33){v-=.5;F.style.setProperty('--fh',v+'px')}}
+  const fh=b0.offsetHeight,y=Math.max(R*.17+fh/2+(cel?10:8),Math.min(-parseFloat(b0.style.top),alto-q.offsetHeight-fh/2-R*.014-8));b0.style.top=-y+'px';base=y+fh/2+Math.max(7,R*.014)}   /* tela baixa: o formulário desce para dar lugar ao título */
  let f=parseFloat(getComputedStyle(h).fontSize);while(q.offsetHeight>alto-base&&f>(fase&&extra?11:13)){f-=.5;h.style.fontSize=f+'px';if(pp)pp.style.fontSize=f*.78+'px'}q.style.top=-(base+Math.min((alto-base)/2,q.offsetHeight/2+R*.03))+'px';cardsFx(c)}
-function monta(k){const d=document.createElement('div');d.className='ct0 entra '+COR[k%4];d.dataset.k=k;d.style.transform=`rotate(${ANG[k%4]}deg)`;d.innerHTML=html(k);giro.appendChild(d);ajusta(d);return d}
+function monta(k){const d=document.createElement('div');d.className='ct0 entra '+(k<0?'ini ':'')+COR[IX(k)];d.dataset.k=k;d.style.transform=`rotate(${ANG[IX(k)]}deg)`;d.innerHTML=html(k);giro.appendChild(d);ajusta(d);return d}
 async function mostra(k,foco,atraso=0){giro.querySelectorAll(`.ct0[data-k="${k}"]`).forEach(x=>x.remove());ct=monta(k);void ct.offsetWidth;
  ct.querySelectorAll('.it').forEach((e,i)=>e.style.transitionDelay=(120+atraso+i*(atraso?90:55))+'ms');ct.querySelector('.qb').style.transitionDelay=atraso*.95+'ms';ct.classList.remove('entra');if(foco)ct.querySelector('h2').focus({preventScroll:true});
  const c=ct;setTimeout(()=>c.querySelectorAll('.it').forEach(e=>e.style.transitionDelay=''),700+atraso*2)}
@@ -305,7 +393,7 @@ function voa(espera_){paraVoo();if(menos)return;const o=ct&&ct.querySelector('.b
    ac+=Math.min(60,Math.max(0,t-l))*.09;l=t;const r=c.getBoundingClientRect();while(ac>=1){ac--;brilho(r.left+r.width/2-p.left,r.top+r.height*.6-p.top)}requestAnimationFrame(f)})(l)},espera_)}
 function refaz(){giro.querySelectorAll('.ct0').forEach(d=>{d.innerHTML=html(+d.dataset.k);ajusta(d);if(d.classList.contains('feita'))centro(d)})}
 /* altura da escolhida: no meio entre o centro do bloco de respostas e a pergunta (opção "Acima", aprovada) */
-function centro(d){const e=d.querySelector('.it.s');if(!e)return;const L=lugares(Q[+d.dataset.k].o.length),c=(L[0][1]+L[L.length-1][1])/2*R,q=d.querySelector('.qb'),cr=cel?Math.min(1.1,(W-10)/e.offsetWidth):1.28;
+function centro(d){if(+d.dataset.k<0)return;const e=d.querySelector('.it.s');if(!e)return;const L=lugares(Q[+d.dataset.k].o.length),c=(L[0][1]+L[L.length-1][1])/2*R,q=d.querySelector('.qb'),cr=cel?Math.min(1.1,(W-10)/e.offsetWidth):1.28;
  const alto=Math.max(c,-parseFloat(q.style.top)-q.offsetHeight/2-e.offsetHeight*cr/2-R*.035);e.style.setProperty('--cr',cr);e.classList.add('centro');e.style.left='0px';e.style.top=-((c+alto)/2)+'px'}
 
 /* ---------- giro + ponteiro ---------- */
@@ -326,11 +414,13 @@ function girar(delta,ms,sai){const a0=th,v=vez;if(menos){poe(((a0+delta)%360+360
 
 /* ---------- passos ---------- */
 async function ir(k,sent){if(ocup)return;ocup=true;const v=vez;$('volta').hidden=true;ct.inert=true;
- if(sent>0){await espera(420);if(v!==vez)return;ct.classList.add('feita');await espera(230);if(v!==vez)return;centro(ct);await espera(1050)}if(v!==vez)return;
+ if(passo<0){ct.classList.add('feita');await espera(260)}else if(sent>0){await espera(420);if(v!==vez)return;ct.classList.add('feita');await espera(230);if(v!==vez)return;centro(ct);await espera(1050)}if(v!==vez)return;
  await camAnima(0,620);if(v!==vez)return;
  if(sent<0)giro.querySelectorAll('.ct0').forEach(x=>{if(+x.dataset.k>k)x.remove()});
  await girar(sent>0?-810:810,3200);if(v!==vez)return;await espera(130);
- if(k===Q.length)fase=0;mostra(k,true);if(k===Q.length)voa(900);await camAnima(1,760);if(v!==vez)return;passo=k;ocup=false;$('volta').hidden=k===0}
+ const velhos=[...giro.querySelectorAll('.ct0')].filter(x=>+x.dataset.k!==k&&IX(+x.dataset.k)===IX(k));
+ if(velhos.length){velhos.forEach(x=>x.querySelectorAll('.qb,.it').forEach((e,i)=>e.animate([{opacity:1,scale:1},{opacity:0,scale:.9}],{duration:menos?1:380,delay:menos?0:i*70,easing:'ease-in',fill:'both'})));await espera(menos?1:520);velhos.forEach(x=>x.remove());if(v!==vez)return}
+ if(k===Q.length)fase=0;mostra(k,true);if(k===Q.length){voa(1500);salvar();await espera(760);if(v!==vez)return}await camAnima(1,760);if(v!==vez)return;passo=k;ocup=false;$('volta').hidden=k<0}
 /* agradecimento <-> sugestões: tudo se transforma na mesma cor, sem girar; o botão da Cecília viaja de lugar */
 const MORFA=1050,CURVA='cubic-bezier(.5,0,.15,1)';
 function mede(c){const s=new DOMMatrix(cam.style.transform).a,g=giro.getBoundingClientRect(),m=e=>{const b=e.getBoundingClientRect();return {x:(b.left+b.width/2-g.left)/s,y:(b.top+b.height/2-g.top)/s}},b=c.querySelector('.bate .btn'),p=c.querySelector('.pola'),t=b.querySelector('.ct .t'),B=m(b),T=m(t);
@@ -351,16 +441,18 @@ async function troca(nova){if(ocup)return;ocup=true;const v=vez,d=ct;paraVoo();d
  await Promise.all([camAnima(1,MORFA,x),espera(MORFA)]);if(v!==vez)return;n.classList.remove('quieto');ocup=false}
 /* voltar: direto para a pergunta anterior, só um quarto de volta, sem afastar nem ficar rolando */
 async function voltar(k){ocup=true;const v=vez;paraVoo();ct.inert=true;giro.querySelectorAll(`.ct0[data-k="${k}"]`).forEach(x=>x.remove());ct=monta(k);void ct.offsetWidth;ct.classList.remove('entra');
- await girar(90,800);if(v!==vez)return;giro.querySelectorAll('.ct0').forEach(x=>{if(+x.dataset.k>k)x.remove()});ct.querySelector('h2').focus({preventScroll:true});passo=k;ocup=false;$('volta').hidden=k===0}
-async function abre(){vez++;paraVoo();fase=0;forca=0;extra=0;const v=vez;ocup=true;passo=0;resp=[];ct=null;giro.querySelectorAll('.ct0').forEach(x=>x.remove());
- saindo=false;$('redondos').getAnimations().forEach(a=>a.cancel());pop.classList.remove('sai');pop.inert=false;$('volta').hidden=true;pa=pv=pAlvo=0;cancelAnimationFrame(pRaf);pRaf=0;perto=0;medir();poe(855);
+ await girar(90,800);if(v!==vez)return;giro.querySelectorAll('.ct0').forEach(x=>{if(+x.dataset.k>k)x.remove()});ct.querySelector('h2').focus({preventScroll:true});passo=k;ocup=false;$('volta').hidden=k<0;
+ /* voltou do final: os dados da pessoa reaparecem na cor deles */
+ if(k>=0&&!giro.querySelector('.ini')){const d=monta(-1);d.classList.add('feita');d.inert=true;void d.offsetWidth;d.classList.remove('entra')}}
+async function abre(){vez++;paraVoo();fase=0;forca=0;extra=0;const v=vez;ocup=true;passo=-1;resp=[];dados=limpo();pedido=null;gravado='';ct=null;giro.querySelectorAll('.ct0').forEach(x=>x.remove());
+ saindo=false;$('redondos').getAnimations().forEach(a=>a.cancel());pop.classList.remove('sai');pop.inert=false;$('volta').hidden=true;pa=pv=pAlvo=0;cancelAnimationFrame(pRaf);pRaf=0;perto=0;medir();poe(945);
  cam.getAnimations().forEach(a=>a.cancel());cam.style.visibility='visible';
  /* entrada: a roleta sobe aos poucos de fora da tela, já girando */
  if(!menos){cam.animate([{translate:`0 ${H-topoO+PH*R*s0+40}px`},{translate:'0 0'}],{duration:2300,easing:'cubic-bezier(.22,.62,.25,1)',fill:'backwards'});cam.animate([{opacity:0},{opacity:1}],{duration:1700,easing:'cubic-bezier(.3,.1,.4,1)',fill:'backwards'});$('redondos').animate([{opacity:0},{opacity:1}],{duration:500,delay:1300,fill:'backwards'})}
- await girar(-810,3000);if(v!==vez)return;mostra(0);await camAnima(1,760);if(v!==vez)return;ocup=false}
+ await girar(-810,3000);if(v!==vez)return;mostra(-1);await camAnima(1,760);if(v!==vez)return;ocup=false;if(matchMedia('(hover:hover) and (pointer:fine)').matches&&ct)ct.querySelector('input').focus({preventScroll:true})}
 let saindo=false;
 /* fechar: o contrário da entrada — afasta e a roleta desce para fora da tela rolando no outro sentido */
-async function fechar(){if(saindo||pop.classList.contains('sai'))return;saindo=true;const v=++vez;ocup=true;paraVoo();pop.inert=true;
+async function fechar(){if(saindo||pop.classList.contains('sai'))return;fechaPaises();saindo=true;const v=++vez;ocup=true;paraVoo();pop.inert=true;
  if(!menos){const y=parseFloat((getComputedStyle(cam).translate.split(' ')[1])||0)||0;cam.getAnimations().forEach(a=>a.cancel());cam.style.translate=`0 ${y}px`;
   $('redondos').animate([{opacity:getComputedStyle($('redondos')).opacity},{opacity:0}],{duration:260,fill:'forwards'});
   if(perto>0){camAnima(0,520);await espera(380);if(v!==vez)return}
@@ -369,22 +461,50 @@ async function fechar(){if(saindo||pop.classList.contains('sai'))return;saindo=t
   await girar(405,1150,true);if(v!==vez)return}
  pop.classList.add('sai');avisa({qz:'fechar'})}
 /* conversa com a página do site */
-/* WhatsApp da Cecília (provisório) com mensagem pronta; sempre pelo api.whatsapp.com, onde o emoji não vira '?' */
-const COM=['com meus filhos','com meus netos ou avós','com a minha família','com amigos e pessoas próximas','com os alunos ou grupos que acompanho'];
-const zap=()=>{const c=COM[resp[0]];return 'https://api.whatsapp.com/send?phone=5511996473791&text='+encodeURIComponent(`Olá, Cecília! Tudo bem? 🌱\n\nAcabei de responder o Quiz no site e gostaria de *criar um jogo com a Semente Criativa*${c?` para brincar *${c}*.`:'. Ainda estou descobrindo com quem vou brincar.'}\n\nPodemos conversar sobre isso?`)};
 const avisa=m=>{if(parent===window){location.href='./';return}parent.postMessage(m,location.origin==='null'?'*':location.origin)};
 /* a foto vale como o botão: mesmo clique, e o botão reage junto quando o mouse ou o dedo está nela */
 ['pointerover','pointerout','pointerdown','pointerup','pointercancel'].forEach(ev=>pop.addEventListener(ev,e=>{const p=e.target.closest('.pola');if(!p||p.contains(e.relatedTarget))return;const b=p.parentNode.querySelector('.btn'),toque=e.pointerType==='touch';
  if(ev==='pointerover'&&!toque){p.classList.add('on');b.classList.add('on')}else if(ev==='pointerdown'){p.classList.add('pr');b.classList.add('on','pr')}else if(ev==='pointerup'||ev==='pointercancel'){p.classList.remove('pr');b.classList.remove('pr');if(toque)b.classList.remove('on')}else if(ev==='pointerout'){p.classList.remove('on','pr');b.classList.remove('on','pr')}}));
 pop.addEventListener('click',e=>{const f=e.target.closest('.pola'),b=f?f.parentNode.querySelector('.btn'):e.target.closest('.btn,.mc');if(!b)return;
  if(b.id==='fecha')return setTimeout(fechar,140);
- if(b.id==='volta'){if(ocup)return;if(passo===Q.length&&fase)troca(0);else if(passo>0)voltar(passo-1);return}
+ if(b.id==='volta'){if(ocup)return;if(passo===Q.length&&fase)troca(0);else if(passo>=0)voltar(passo-1);return}
  if(ocup)return;
- if(b.dataset.v)return troca(1);if(b.dataset.c)return void window.open(zap(),'_blank','noopener');if(b.dataset.j)return setTimeout(()=>avisa({qz:'jogo',id:P.find(p=>p[0]===b.dataset.j)[4].slice(2)}),180);
+ if(b.dataset.v)return troca(1);if(b.dataset.e)return;if(b.dataset.c)return void window.open(zap(),'_blank','noopener');if(b.dataset.j)return setTimeout(()=>avisa({qz:'jogo',id:P.find(p=>p[0]===b.dataset.j)[4].slice(2)}),180);
  forca=0;resp[passo]=+b.dataset.i;resp.length=passo+1;ct.querySelectorAll('.btn').forEach(x=>{const s=x===b;pinta(x,s?'g':'n');x.parentNode.classList.toggle('s',s)});ir(passo+1,1)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
-let lw=0,lh=0;new ResizeObserver(()=>{const w=palco.clientWidth,h=palco.clientHeight;if(Math.abs(w-lw)<2&&Math.abs(h-lh)<2)return;const pri=!lw;lw=w;lh=h;if(pri)return;medir();refaz()}).observe(palco);
+pop.addEventListener('input',e=>{const i=e.target,f=i.closest('.fm');if(!f)return;
+ if(i.name==='tel'){let d=i.value.replace(/\D/g,'');
+  /* colou o número com +código: troca o país sozinho */
+  if(/^\s*\+/.test(i.value)&&TL()){const n=TL().parsePhoneNumberFromString(i.value);if(n&&n.country&&DDI.some(x=>x[0]===n.country)){d=n.nationalNumber;if(n.country!==dados.pais)trocaPais(n.country,f)}}
+  if(dados.pais==='BR'){if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.replace(/^0+/,'')}
+  let antes=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length;const fim=i.selectionStart===i.value.length;dados.tel=d.slice(0,maxTel(dados.pais));i.value=formata(dados.pais,dados.tel);
+  if(!fim){let p=0;while(antes>0&&p<i.value.length)if(/\d/.test(i.value[p++]))antes--;i.setSelectionRange(p,p)}}
+ else dados[i.name]=i.type==='checkbox'?i.checked:i.value;erros(f)});
+/* ao sair de um campo preenchido pela metade, avisa */
+pop.addEventListener('focusout',e=>{const i=e.target,f=i.closest&&i.closest('.fm');if(f&&!ocup&&passo<0&&/^(nome|tel|email)$/.test(i.name)&&i.value.trim())erros(f,[i.name])});
+/* ---------- lista de países com bandeira e busca ---------- */
+function trocaPais(p,f){dados.pais=p;dados.tel=dados.tel.slice(0,maxTel(p));const b=f.querySelector('.dd'),c=f.elements.tel;b.innerHTML=`${bandeira(p)}<span>+${ddi(p)}</span>`;b.setAttribute('aria-label',`País: ${NP(p)}, +${ddi(p)}`);c.placeholder=exemplo(p);c.value=formata(p,dados.tel)}
+const PN=$('paises'),PB=PN.querySelector('input'),PU=PN.querySelector('ul'),simples=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let pf=null,pat=0;
+function listaPaises(){const q=simples(PB.value.trim()).replace(/^\+/,''),L=PAISES.filter(([s,d])=>!q||simples(NP(s)).includes(q)||d.startsWith(q));pat=Math.max(0,q?0:L.findIndex(x=>x[0]===dados.pais));
+ PU.innerHTML=L.length?L.map(([s,d],i)=>`<li role="option" id="po${i}" data-s="${s}" aria-selected="${s===dados.pais}">${bandeira(s)}<span>${NP(s)}</span><b>+${d}</b></li>`).join(''):'<li class="nada">Nenhum país encontrado</li>';marcaPais()}
+function marcaPais(){const l=[...PU.querySelectorAll('[data-s]')];l.forEach((x,i)=>x.classList.toggle('at',i===pat));PB.setAttribute('aria-activedescendant',l[pat]?'po'+pat:'');l[pat]&&l[pat].scrollIntoView({block:'nearest'})}
+function abrePaises(b){pf=b.closest('.fm');PB.value='';PN.hidden=false;b.setAttribute('aria-expanded',true);const p=pop.getBoundingClientRect(),r=b.closest('.cp').getBoundingClientRect(),w=PN.offsetWidth,ab=p.bottom-r.bottom-14,ac=r.top-p.top-14,cima=ab<230&&ac>ab;
+ PN.style.left=Math.max(12,Math.min(r.left-p.left,p.width-w-12))+'px';PN.style.maxHeight=Math.max(190,Math.min(340,cima?ac:ab))+'px';PN.style.top=cima?'auto':r.bottom-p.top+6+'px';PN.style.bottom=cima?p.bottom-r.top+6+'px':'auto';listaPaises();if(!cel)PB.focus({preventScroll:true})}
+function fechaPaises(foca){if(PN.hidden)return;PN.hidden=true;if(pf&&pf.isConnected){pf.querySelector('.dd').setAttribute('aria-expanded',false);if(foca)pf.elements.tel.focus({preventScroll:true})}}
+const escolhe=s=>{if(!s)return;trocaPais(s,pf);erros(pf);fechaPaises(true)};
+PB.addEventListener('input',e=>{e.stopPropagation();listaPaises()});
+PN.addEventListener('keydown',e=>{const n=PU.querySelectorAll('[data-s]').length;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(n){pat=(pat+(e.key==='ArrowDown'?1:n-1))%n;marcaPais()}}else if(e.key==='Enter'){e.preventDefault();escolhe(PU.querySelector('.at')?.dataset.s)}else if(e.key==='Escape'){e.stopPropagation();fechaPaises(true)}else if(e.key==='Tab'){e.preventDefault();fechaPaises(true)}});
+PU.addEventListener('click',e=>escolhe(e.target.closest('[data-s]')?.dataset.s));
+document.addEventListener('click',e=>{const b=e.target.closest('.fm .dd');if(b){e.preventDefault();return PN.hidden?abrePaises(b):fechaPaises()}if(!PN.contains(e.target))fechaPaises()});
+const tenta=f=>{if(ocup||passo>=0)return;const p=erros(f,['nome','tel','email','ok']);if(p)return p.focus({preventScroll:true});document.activeElement&&document.activeElement.blur();ir(0,1)};
+pop.addEventListener('submit',e=>{e.preventDefault();tenta(e.target)});
+pop.addEventListener('click',e=>{const d=e.target.closest('.ir.des');if(d){e.preventDefault();tenta(d.closest('.fm'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!PN.hidden)return fechaPaises(true);fechar()}});
+let lw=0,lh=0;new ResizeObserver(()=>{const w=palco.clientWidth,h=palco.clientHeight;if(Math.abs(w-lw)<2&&(Math.abs(h-lh)<2||document.activeElement?.matches('.fm input')))return;   /* teclado do celular aberto: não refaz a tela */const pri=!lw;lw=w;lh=h;if(pri)return;medir();refaz()}).observe(palco);
 lw=palco.clientWidth;lh=palco.clientHeight;redondos();medir();
+{const s=document.createElement('script');s.src='assets/telefone.js';document.head.appendChild(s);new Image().src='assets/bandeiras.webp';new Image().src='assets/b-o-3.6.webp'}
 ['d-la','d-n'].forEach(a=>{new Image().src=`assets/${a}.png`});[3.6,4.2,4.9,5.8,7].forEach(a=>{new Image().src=`assets/b-g-${a}.webp`});
 Promise.race([Promise.all([document.fonts.load('900 20px Nunito'),document.fonts.load('600 15px Cabin'),document.fonts.load('700 18px "Baloo 2"'),document.fonts.load('800 18px "Baloo 2"'),...[...document.images].map(i=>i.decode().catch(()=>{}))]),new Promise(r=>setTimeout(r,15000))]).then(()=>{$('carr').remove();abre()});
-</script><script>(function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})()</script></body></html>
+</script><style>#ppf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:5000;background:transparent;color-scheme:normal}</style>
+<script>(function(){let f=null,ult=null;window.abrePolitica=()=>{if(f)return;ult=document.activeElement;f=document.createElement('iframe');f.id='ppf';f.title='Política de Privacidade';f.src='politica.html?embed=1';document.body.appendChild(f);f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}})};
+addEventListener('message',e=>{if(f&&e.source===f.contentWindow&&e.data&&e.data.pp==='fechar'){f.remove();f=null;ult&&ult.focus&&ult.focus({preventScroll:true})}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-politica]');if(a){e.preventDefault();e.stopPropagation();abrePolitica()}},true)})();</script><script>(function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})()</script></body></html>
