@@ -10,7 +10,7 @@ window.RELATOS=[
   foto:'rel-beatriz-guillardi.jpg',print:['print-beatriz-guillardi.webp','cel',1080,1122]},
  {nome:'Isabela Albuquerque',cor:'g',origem:'whatsapp',
   card:'Usei com meus alunos do 8º ano e foi um sucesso. As perguntas do jogo são bem criativas e algumas até reflexivas.',
-  foto:null,print:null},
+  foto:'rel-isabela-albuquerque.jpg',print:['print-isabela-albuquerque.webp','cel',1080,1009]},
  {nome:'Débora Martins',cor:'b',origem:'whatsapp',
   card:'O Bryan amou a atividade! [...] Aprender brincando torna o processo muito mais prazeroso e significativo.',
   foto:'rel-debora-martins.jpg',print:['print-debora-martins.webp','cel',1080,1282]},

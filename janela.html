@@ -154,6 +154,9 @@ h3{font:800 clamp(24px,2.8vw,31px)/1.1 Nunito;color:#2f6d1d;margin:0}
 .pol.car .vp{overflow:hidden;position:relative;aspect-ratio:3/4;touch-action:pan-y;cursor:grab;user-select:none}
 .pol.car .vp:active{cursor:grabbing}
 .pol.car .trk{display:flex;height:100%;will-change:transform}
+h3 .to,h3 .tg{white-space:nowrap}
+.pol.car .trk>*{flex:0 0 calc(100% + 2px)!important;width:calc(100% + 2px)!important;margin:0 -1px;position:relative;z-index:1}.pol.car .trk>.cur{z-index:2}
+.pol.car .trk .vid{flex:0 0 100%;width:100%;height:100%;position:relative;overflow:hidden}.pol.car .trk .vid video,.pol.car .trk .vid .vpo{position:absolute;top:-1px;left:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;transform:scale(1.015)}.pol.car .trk .vid .vpo{visibility:hidden}
 .pol.car .trk img{flex:0 0 100%;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;pointer-events:none}
 .pol .dots{position:absolute;left:0;right:0;bottom:11px;display:flex;justify-content:center;gap:9px}
 .pol .dots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#f1e2c8,#d8c3a0);box-shadow:inset 0 1.5px 2px #5a3a1a66,0 1px 0 #fff;transition:background .25s}
@@ -210,7 +213,7 @@ h3{font:800 clamp(24px,2.8vw,31px)/1.1 Nunito;color:#2f6d1d;margin:0}
 .pol .seta:active{transform:scale(.9)}
 
 /* ===== rodada 13: polaroid igual à da Cecília (opção 2) e costura dos botões redondos no padrão dos botões ===== */
-.pol{background:#F7F4EC url(assets/pol2.webp) 0 0/100% 100% no-repeat;padding:4.5% 4.5% 17%;border-radius:2px;box-shadow:0 1px 1px rgba(40,25,10,.18),-5px 10px 12px rgba(50,30,10,.2),-16px 26px 34px rgba(50,30,10,.16)!important}
+.pol{background:#F7F4EC url(assets/pol3.webp) 0 0/100% 100% no-repeat;padding:4.5% 4.5% 17%;border-radius:2px;box-shadow:0 1px 1px rgba(40,25,10,.18),-5px 10px 12px rgba(50,30,10,.2),-16px 26px 34px rgba(50,30,10,.16)!important}
 .pw:hover .pol{box-shadow:0 1px 1px rgba(40,25,10,.18),-8px 16px 18px rgba(50,30,10,.24),-26px 40px 50px rgba(50,30,10,.2)!important;transform:translateY(-6px)}
 .pol img{filter:saturate(.95)}
 .pol>img,.pol .vp{position:relative}
@@ -657,6 +660,21 @@ html.emb.abre .win{animation:jgSurge .42s ease-out both}html.emb.abre body{anima
 html.emb.abre.sai .win{animation:jgSome .24s ease-in both}html.emb.abre.sai body{animation:pjFundoSai .24s ease-in both}
 html.emb.abre.jafundo:not(.sai) body{animation:none!important}
 @keyframes jgSurge{from{opacity:0}}@keyframes jgSome{to{opacity:0}}
+</style><style>
+/* vídeo na tela cheia: no lugar do zoom, botões de player na mesma pílula de feltro */
+.lightbox.video .lb-zoom:not(.lb-player){display:none}.lightbox:not(.video) .lb-player{display:none}
+.lb-quadro .lb-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:none;cursor:pointer}
+.lightbox.video .lb-vid{display:block}.lightbox.video .lb-quadro>img{visibility:hidden}
+.lb-player{gap:10px!important;padding:6px 16px 6px 8px!important}
+html:root:root .lb-player::before{background:url(assets/player-base-d.webp) center/100% 100% no-repeat!important}
+@media(max-width:760px){html:root:root .lb-player::before{background-image:url(assets/player-base-m.webp)!important}.lb-bar{width:150px!important}}
+.lb-bar{width:240px}.lb-player .lb-tm{min-width:84px;text-align:right}
+.lb-player .lb-tm{position:relative;color:#4A2413;font:800 14px Nunito,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #fff8;white-space:nowrap}
+.lb-bar{position:relative;-webkit-appearance:none;appearance:none;height:10px;border-radius:99px;margin:0;cursor:pointer;
+ background:linear-gradient(90deg,#E8701E var(--p,0%),#f7ead3 var(--p,0%));box-shadow:inset 0 1.5px 2px #5a3a1a55,0 1px 0 #fff9}
+.lb-bar::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffb27a,#E8701E 60%,#b9521a);border:2px solid #FBF1E0;box-shadow:0 1.5px 2px #3a1a0870}
+.lb-bar::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#E8701E;border:2px solid #FBF1E0;box-shadow:0 1.5px 2px #3a1a0870}
+.lb-bar:focus-visible{outline:3px dashed #E5541B;outline-offset:4px}
 </style></head>
 <body>
 <header><h1>Prévia das janelas — materiais: quebra-cabeça de feltro (peças 1, feltro 6, fonte 3, animação 5, fechar 1)</h1>
@@ -770,10 +788,10 @@ window.pzPiece=(el,o)=>{if(window.SO_MEDE){SO_MEDE.push([el,o]);return}const k=c
 </script>
 <script>
 const P={
- perguntas:{nome:'Jogo das Perguntas',img:'k-perguntas.jpg',imgs:['jp1.webp','jp2.webp','jp3.webp','jp4.webp','jp5.webp','jp6.webp'],c:'#4F8C2B',conteudo:'50 cartas plastificadas',extra:'+ 1 saquinho de tecido',idade:'A partir de 3 anos',preco:['59',',90'],intencao:'Jogo para *fortalecer os vínculos* e estimular o *autoconhecimento* e a *presença*. Perguntas *divertidas e reflexivas* para a *família se conhecer* cada vez mais.'},
- memoria:{nome:'Memória Nossa Família',verde:1,img:'k-memoria.jpg',c:'#E8701E',conteudo:'8 fotografias de pessoas ou momentos queridos, convertidas em 16 cartas',idade:'A confirmar',intencao:'Memórias pessoais e brincadeira compartilhada.'},
- historias:{nome:'1000 Histórias',img:'p-historias.jpg',c:'#2F7FC1',conteudo:'58 figuras',idade:'A confirmar',intencao:'Inventar narrativas juntos, alternar ideias, descobrir palavras e estimular a imaginação.'},
- alinhavos:{nome:'Alinhavos',img:'p-alinhavos.jpg',c:'#D49A00',conteudo:'24 propostas de alinhavo',idade:'A confirmar',intencao:'Fazer junto, respeitar ritmos, valorizar tentativas e explorar a coordenação motora.'}};
+ perguntas:{nome:'Jogo das Perguntas',img:'k-perguntas.jpg',imgs:['jp1.webp','jp2.webp','jp3.webp','jp4.webp','jp5.webp','jp6.webp','jp7.webp'],c:'#4F8C2B',conteudo:'50 cartas plastificadas',extra:'+ 1 saquinho de tecido',idade:'De 3 a 100 anos ou +',preco:['59',',90'],intencao:'Jogo para *fortalecer os vínculos* e estimular o *autoconhecimento* e a *presença*. Perguntas *divertidas e reflexivas* para a *família se conhecer* cada vez mais.'},
+ memoria:{nome:'Jogo da Memória Nossa Família',verde:3,img:'k-memoria.jpg',imgs:['mem-capa.webp','mem-leque.webp','mem-familia.webp','mem-caixa.webp','mem-video.mp4'],c:'#E8701E',conteudo:'16 cartas',extra:'8 pares',idade:'De 3 a 100 anos ou +',preco:['39',',90'],intencao:'Jogo para *relembrar os momentos vividos em família*, com *fotos personalizadas* e *cartas plastificadas*. Auxilia no *desenvolvimento da memória* e pode gerar *boas conversas e risadas*. *Ótimo para presentear*.'},
+ historias:{nome:'1000 Histórias em 1 Sacola',verde:2,img:'p-historias.jpg',imgs:['hist-3.webp','hist-video3.mp4','hist-1.webp','hist-video2.mp4','hist-2.webp','hist-video1.mp4'],c:'#2F7FC1',conteudo:'58 imagens plastificadas',extra:'+ 1 saquinho de tecido',idade:'De 3 a 100 anos ou +',preco:['69',',90'],intencao:'Um *saquinho de tecido*, *58 imagens divertidas* e *infinitas histórias* que podem divertir as crianças e os adultos por horas e horas. Um jogo que ajuda as crianças a *se expressarem* sobre os acontecimentos do seu dia e ajuda os pais e cuidadores a *ensinarem coisas importantes do dia a dia* de forma *lúdica e divertida*.'},
+ alinhavos:{nome:'Kit Alinhavos Frutas ou Animais',verde:2,img:'p-alinhavos.jpg',imgs:['alin-familia.webp','alin-video1.mp4','alin-laranja.webp','alin-video2.mp4','alin-limao.webp','alin-video3.mp4','alin-tartaruga.webp','alin-video4.mp4'],c:'#D49A00',conteudo:'12 imagens plastificadas',extra:'podendo escolher entre Frutas ou Animais',idade:'De 3 a 100 anos ou +',preco:['49',',90'],intencao:'*12 peças plastificadas* com furos para alinhavar com cadarço ou linha e agulha infantil. É *perfeito para todas as idades*, dos mais novos aos mais experientes, essa atividade *fortalece as mãos, os dedos*, trabalha *força e pressão*, o que *prepara a escrita* e ajuda na perda de movimentos que acontece naturalmente com a idade mais avançada. Além de criar *momentos em família* de descontração e aprendizado.'}};
 const PR='Em breve — fale com a gente para saber a disponibilidade.';
 const C3=['#5C9A34','#2F7FC1','#E94E8B'];
 const OPT={
@@ -805,17 +823,17 @@ function xsvg(k){const id='bw'+k;
   <g filter="url(#${id}b)" opacity="${V.deep?.8:.5}">${X(V.x,V.w+.6,'#5a3a1a',V.deep?-1.4:-1)}</g><g opacity=".8">${X(V.x,V.w+.8,'#fffaf0',1.1)}</g>${X(V.x,V.w,V.c)}`}
 const share='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>';
 function pol(p){if(!p.imgs)return `<div class="pol"><img src="assets/${p.img}" alt="${p.nome}"><span class="fimg" style="inset:4.5% 4.5% auto;aspect-ratio:1"></span><span class="ph">Ilustrativa</span><span class="cap">${p.nome}</span></div>`;
- return `<div class="pol car"><div class="vp"><div class="trk">${p.imgs.map((s,i)=>`<img src="assets/${s}" alt="${p.nome}, foto ${i+1} de ${p.imgs.length}" draggable="false" ${i?'loading="lazy"':''}>`).join('')}</div></div><button type="button" class="seta e felt" aria-label="Foto anterior"><img src="assets/i4-ca.png" alt="" draggable="false"></button><button type="button" class="seta d felt" aria-label="Próxima foto"><img src="assets/i4-ca.png" alt="" draggable="false"></button><div class="dots" role="tablist" aria-label="Fotos">${p.imgs.map((s,i)=>`<button role="tab" aria-label="Foto ${i+1}" aria-selected="${!i}" data-i="${i}"></button>`).join('')}</div></div>`}
+ return `<div class="pol car"><div class="vp"><div class="trk">${p.imgs.map((s,i)=>/\.mp4$/.test(s)?`<div class="vid"><video src="assets/${s}" poster="assets/${s.replace('.mp4','.jpg')}" muted loop playsinline preload="none" aria-label="${p.nome}, vídeo"></video><img class="vpo" src="assets/${s.replace('.mp4','.jpg')}" alt="${p.nome}, vídeo" draggable="false" loading="lazy"></div>`:`<img src="assets/${s}" alt="${p.nome}, foto ${i+1} de ${p.imgs.length}" draggable="false" ${i?'loading="lazy"':''}>`).join('')}</div></div><button type="button" class="seta e felt" aria-label="Foto anterior"><img src="assets/i4-ca.png" alt="" draggable="false"></button><button type="button" class="seta d felt" aria-label="Próxima foto"><img src="assets/i4-ca.png" alt="" draggable="false"></button><div class="dots" role="tablist" aria-label="Fotos">${p.imgs.map((s,i)=>`<button role="tab" aria-label="Foto ${i+1}" aria-selected="${!i}" data-i="${i}"></button>`).join('')}</div></div>`}
 function carrossel(){const c=document.querySelector('.pol.car');if(!c)return;const trk=c.querySelector('.trk'),n=trk.children.length,ds=[...c.querySelectorAll('.dots button')];let i=0,x0=null,dx=0;
- const go=(k,ja)=>{i=Math.max(0,Math.min(n-1,k));limites();trk.style.transition=ja?'none':'transform .45s cubic-bezier(.3,1.25,.5,1)';trk.style.transform=`translateX(${-i*100}%)`;ds.forEach((d,j)=>d.setAttribute('aria-selected',j===i))};
+ const go=(k,ja)=>{i=Math.max(0,Math.min(n-1,k));limites();trk.style.transition=ja?'none':'transform .45s cubic-bezier(.3,1.25,.5,1)';trk.style.transform=`translateX(${-Math.round(i*trk.getBoundingClientRect().width)}px)`;ds.forEach((d,j)=>d.setAttribute('aria-selected',j===i));[...trk.children].forEach((e,j)=>e.classList.toggle('cur',j===i));trk.querySelectorAll('video').forEach(v=>{if(v.parentNode===trk.children[i]){v.preload='auto';v.play().catch(()=>{})}else v.pause()})};
  ds.forEach(d=>d.onclick=e=>{e.stopPropagation();go(+d.dataset.i);d.animate([{transform:'scale(1)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:300})});
  const sE=c.querySelector('.seta.e'),sD=c.querySelector('.seta.d');
  function limites(){const a=i===0,b=i===n-1,mud=sE.classList.contains('off')!==a||sD.classList.contains('off')!==b;sE.classList.toggle('off',a);sD.classList.toggle('off',b);sE.setAttribute('aria-disabled',a);sD.setAttribute('aria-disabled',b);
   /* as que balançam continuam juntas: alinha o balanço das duas ao mesmo relógio */
   if(mud)requestAnimationFrame(()=>[sE,sD].forEach(x=>x.getAnimations().forEach(an=>{if(an.animationName)an.startTime=0})))}
- limites();
+ limites();[...trk.children].forEach((e,j)=>e.classList.toggle('cur',j===0));
  c.querySelector('.seta.e').onclick=e=>{e.stopPropagation();go(i-1)};c.querySelector('.seta.d').onclick=e=>{e.stopPropagation();go(i+1)};
- const vp=c.querySelector('.vp');c._go=go;c._i=()=>i;vp.tabIndex=0;vp.setAttribute('role','button');vp.setAttribute('aria-label','Ampliar foto');
+ const vp=c.querySelector('.vp');c._go=go;if(!window.__rzCar){window.__rzCar=1;addEventListener('resize',()=>{const k=document.querySelector('.pol.car');k&&k._go&&k._go(k._i(),true)})}c._i=()=>i;vp.tabIndex=0;vp.setAttribute('role','button');vp.setAttribute('aria-label','Ampliar foto');
  /* troca de foto só pelas setas e bolinhas; clicar na foto vai abrir em tela cheia (aguardando as instruções do Semente e Vida) */}
 /* ---------- compartilhar (adaptado do botão do Semente e Vida para os produtos) ---------- */
 const tr=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
@@ -873,7 +891,7 @@ function render(){const p=P[cur],F=FONT[S.Fo],pe=1;document.documentElement.data
  const cv=(()=>{const c=p.conteudo,m1=/convertidas em (\d+) cartas/.exec(c),m2=/^(\d+)\s+(\S+)\s*(.*)$/.exec(c);
   if(m1)return [`<span class="big">${m1[1]}</span> cartas`,'feitas com '+c.replace(/,? ?convertidas em \d+ cartas/,'')];
   if(m2){const r=[m2[3],p.extra].filter(Boolean).join(' ');return [`<span class="big">${m2[1]}</span> ${m2[2]}`,r]}return [c,'']})();
- const its=[['Conteúdo:',cv[0],cv[1]],['Idade:',ifx?`<span class="big">${ifx[1]} a ${ifx[2]}</span>`:idd?`<span class="big">${idd[1]}+</span> anos`:`<span class="tx">${p.idade}</span>`,ifx?'anos ou +':''],['Preço:',`<span class="preco"><small>R$</small>${pr[0]}<sup>${pr[1]}</sup></span>`,'']];
+ const its=[['Conteúdo:',cv[0],cv[1]],['Idade:',ifx?`<span class="big">${ifx[1]} a ${ifx[2]}</span>`:idd?`<span class="big">${idd[1]}+</span> anos`:`<span class="tx">${p.idade}</span>`,ifx?'anos ou +':''],['Preço:',`<span class="preco"><small>R$</small>${pr[0]}<sup>${pr[1]}</sup></span>`,'+ Frete']];
  /* opção 7 = como estava antes (para comparar) */
  if(S.Tx===7){const m2=/^(\d+)\s+(.+)$/.exec(p.conteudo);its[0]=['Conteúdo:',(m2&&!/convertidas/.test(p.conteudo)?`<span class="big">${m2[1]}</span> ${m2[2]}`:cv[0])+(p.extra?`<small class="sm">${p.extra}</small>`:/convertidas/.test(p.conteudo)?`<small class="sm">${cv[1]}</small>`:''),''];
   its[1]=['Idade:',ifx?`<span class="big">${ifx[1]} a ${ifx[2]}</span><small class="sm">anos ou +</small>`:idd?`<span class="big">${idd[1]}+</span> anos`:p.idade,''];}
@@ -923,7 +941,7 @@ const letras=Promise.all(['400 16px Nunito','800 16px Nunito','900 16px Nunito',
 const feltro=new Promise(r=>pzPronta()?r():document.addEventListener('feltpronto',r,{once:true}));
 const limite=ms=>new Promise(r=>setTimeout(r,ms)),FOTOS=[];
 const foto=s=>{const i=new Image();i.src='assets/'+s;FOTOS.push(i);return i.decode().catch(()=>{})};
-const base=['jan-f1.webp','jan-c2.webp','pol2.webp','polf2.webp','btn-fw-l4.png','cs-dsc.png','rd-n.webp','ic1m.png','rd-n1.webp','i4-ca.png'].map(foto);
+const base=['jan-f1.webp','jan-c2.webp','pol3.webp','polf2.webp','btn-fw-l4.png','cs-dsc.png','rd-n.webp','ic1m.png','rd-n1.webp','i4-ca.png'].map(foto);
 let aberta=false;window.jogoAtual=()=>cur;
 const pronto=Promise.race([Promise.all([letras,feltro]),limite(6000)]);
 pronto.then(()=>{if(!window.EMB){render();base.concat(Object.values(P).map(p=>foto(p.imgs?p.imgs[0]:p.img)));return}
@@ -956,6 +974,11 @@ addEventListener('message',e=>{const d=e.data;if(!window.EMB||!d||!d.pj||e.sourc
     <button type="button" class="lb-menos felt" aria-label="Diminuir zoom"><img src="assets/ir-me.png" alt="" draggable="false"></button>
     <span class="lb-pct" aria-live="polite">100%</span>
     <button type="button" class="lb-mais felt" aria-label="Aumentar zoom"><img src="assets/ir-ma.png" alt="" draggable="false"></button>
+  </div>
+  <div class="lb-zoom lb-player felt" role="group" aria-label="Controles do vídeo">
+    <button type="button" class="lb-pp felt" aria-label="Pausar vídeo"><img src="assets/mus-pause1.png" alt="" draggable="false"></button>
+    <input type="range" class="lb-bar" min="0" max="1" step="0.01" value="0" aria-label="Posição do vídeo">
+    <span class="lb-tm" aria-hidden="true">0:00 / 0:00</span>
   </div>
 </div>
 <script>
@@ -1008,7 +1031,7 @@ addEventListener('message',e=>{const d=e.data;if(!window.EMB||!d||!d.pj||e.sourc
     if(reduce)fim();
     else if(z===1&&naTela(f)){anim=QD.animate([CHEIA,daMiniatura(f)],{duration:380,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});anim.onfinish=fim;}
     else{anim=QD.animate([{opacity:1},{opacity:0,transform:'scale(.94)'}],{duration:240,easing:'ease-out',fill:'forwards'});anim.onfinish=fim;}
-    lb.classList.remove('on');lb.setAttribute('aria-hidden','true');const vp=f&&f.closest&&f.closest('.vp');(vp||f)&&(vp||f).focus&&(vp||f).focus({preventScroll:true});};
+    VD.pause();setTimeout(()=>{if(!lb.classList.contains('on')){lb.classList.remove('video');const c=document.querySelector('.pol.car');c&&c._go&&c._go(c._i(),true)}},420);lb.classList.remove('on');lb.setAttribute('aria-hidden','true');const vp=f&&f.closest&&f.closest('.vp');(vp||f)&&(vp||f).focus&&(vp||f).focus({preventScroll:true});};
   /* abrir: clicar (ou Enter/Espaço) na foto da polaroid abre a foto que está aparecendo */
   const alvo=e=>{const t=e.target.closest&&e.target.closest('.pol.car .vp,.pol>img');if(!t||lb.contains(t))return null;
     if(t.matches('img'))return t;const c=t.closest('.pol.car'),trk=t.querySelector('.trk');return trk.children[c&&c._i?c._i():0];};
@@ -1042,7 +1065,17 @@ addEventListener('message',e=>{const d=e.data;if(!window.EMB||!d||!d.pj||e.sourc
   const pronta=(im,v)=>{const g=im.dataset.grande,fim=()=>{if(v===vez)QD.classList.remove('carregando');};QD.classList.remove('carregando');
     if(!g||g===li.src){if(!li.complete){QD.classList.add('carregando');li.addEventListener('load',fim,{once:true});}return;}
     QD.classList.add('carregando');const p=new Image();p.onload=()=>Promise.resolve(p.decode&&p.decode()).catch(()=>{}).then(()=>{if(v===vez)li.src=g;fim();});p.onerror=fim;p.src=g;};
-  const poe=im=>{if(im.loading==='lazy')im.loading='eager';razao=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:3/4;li.alt=im.alt;li.src=im.currentSrc||im.src;li.draggable=false;};
+  const VD=document.createElement('video');VD.className='lb-vid';VD.muted=true;VD.loop=true;VD.playsInline=true;VD.setAttribute('playsinline','');QD.appendChild(VD);
+  const PL=lb.querySelector('.lb-player'),PP=PL.querySelector('.lb-pp'),BAR=PL.querySelector('.lb-bar'),TM=PL.querySelector('.lb-tm');
+  const mmss=s=>Math.floor((s||0)/60)+':'+String(Math.floor((s||0)%60)).padStart(2,'0');
+  const atuV=()=>{const d=VD.duration||0;BAR.max=d||1;BAR.value=VD.currentTime;BAR.style.setProperty('--p',(d?VD.currentTime/d*100:0)+'%');TM.textContent=mmss(VD.currentTime)+' / '+mmss(d);
+    PP.querySelector('img').src='assets/'+(VD.paused?'mus-play1':'mus-pause1')+'.png';PP.setAttribute('aria-label',VD.paused?'Tocar vídeo':'Pausar vídeo')};
+  ['timeupdate','play','pause','loadedmetadata'].forEach(ev=>VD.addEventListener(ev,atuV));
+  const tocaPausa=()=>{VD.paused?VD.play().catch(()=>{}):VD.pause()};PP.addEventListener('click',tocaPausa);VD.addEventListener('click',tocaPausa);
+  BAR.addEventListener('input',()=>{VD.currentTime=+BAR.value;atuV()});
+  const poe=im=>{const vd=im.classList&&im.classList.contains('vpo')?im.parentNode.querySelector('video'):null;lb.classList.toggle('video',!!vd);
+    if(vd){document.querySelectorAll('.pol video').forEach(v=>v.pause());if(VD.getAttribute('src')!==vd.getAttribute('src'))VD.src=vd.getAttribute('src');try{VD.currentTime=vd.currentTime||0}catch(e){}VD.play().catch(()=>{});atuV()}else VD.pause();
+    if(im.loading==='lazy')im.loading='eager';razao=im.naturalWidth&&im.naturalHeight?im.naturalWidth/im.naturalHeight:3/4;li.alt=im.alt;li.src=im.currentSrc||im.src;li.draggable=false;};
   const vai=(k,dx)=>{if(!grupo||k<0||k>=grupo.length||k===gi||!lb.classList.contains('on'))return;
     const d=k>gi?1:-1,f=grupo[k],im=IM(f),v=++vez,L=innerWidth*.6;anim&&anim.cancel();
     lb.querySelectorAll('.lb-fantasma').forEach(x=>x.remove());
@@ -1063,7 +1096,7 @@ addEventListener('message',e=>{const d=e.data;if(!window.EMB||!d||!d.pj||e.sourc
   lb.addEventListener('pointerup',larga);lb.addEventListener('pointercancel',larga);
   li.addEventListener('dragstart',e=>e.preventDefault());
   lb.addEventListener('click',e=>{const daFoto=gesto;gesto=0;
-    if(e.target===li||ZM.contains(e.target)||e.target.closest('.lb-nav,.lb-tira,.lb-cont')||(daFoto&&!BX.contains(e.target)))return;fecha();});
+    if(e.target===li||ZM.contains(e.target)||PL.contains(e.target)||e.target===VD||e.target.closest('.lb-nav,.lb-tira,.lb-cont')||(daFoto&&!BX.contains(e.target)))return;fecha();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on')){e.stopImmediatePropagation();fecha();}},true);
   const FOCAVEIS='a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
   document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!lb.classList.contains('on'))return;
@@ -1244,7 +1277,7 @@ addEventListener('scroll',esconde,{passive:true});
 (function(){if(!window.EMB)return;
 const manda=m=>{try{parent.postMessage(Object.assign({pj:1},m),'*')}catch(e){}};
 let saindo=false;window.saiuJanela=()=>{saindo=false};
-const fechar=()=>{if(saindo)return;saindo=true;document.documentElement.classList.add('sai');setTimeout(()=>{if(document.documentElement.classList.contains('sai'))manda({pj:'fechar'})},240)};
+const fechar=()=>{if(saindo)return;saindo=true;document.querySelectorAll('.pol video').forEach(v=>v.pause());document.documentElement.classList.add('sai');setTimeout(()=>{if(document.documentElement.classList.contains('sai'))manda({pj:'fechar'})},240)};
 document.addEventListener('click',e=>{
  if(e.target.closest('.win .x')){e.preventDefault();fechar();return}
  const ti=e.target.closest('.acoes .btn.w');if(ti){e.preventDefault();setTimeout(()=>manda({pj:'interesse',prod:P[cur].nome}),180);return}

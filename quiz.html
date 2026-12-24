@@ -365,7 +365,7 @@ async function fechar(){if(saindo||pop.classList.contains('sai'))return;saindo=t
   $('redondos').animate([{opacity:getComputedStyle($('redondos')).opacity},{opacity:0}],{duration:260,fill:'forwards'});
   if(perto>0){camAnima(0,520);await espera(380);if(v!==vez)return}
   document.documentElement.classList.add('sai');const D=H-topoO+PH*R*s0+40;
-  cam.animate([{translate:`0 ${y}px`},{translate:`0 ${D}px`}],{duration:1150,easing:'cubic-bezier(.75,0,.78,.38)',fill:'forwards'});cam.style.translate='';
+  cam.animate([{translate:`0 ${y}px`},{translate:`0 ${D}px`}],{duration:1150,easing:'cubic-bezier(.75,0,.78,.38)',fill:'forwards'});cam.animate([{opacity:getComputedStyle(cam).opacity},{opacity:0}],{duration:1050,easing:'cubic-bezier(.5,0,.75,.6)',fill:'forwards'});cam.style.translate='';
   await girar(405,1150,true);if(v!==vez)return}
  pop.classList.add('sai');avisa({qz:'fechar'})}
 /* conversa com a página do site */
