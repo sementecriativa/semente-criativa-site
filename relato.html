@@ -21,6 +21,7 @@ html:not(.emb) .x{display:none}
 .pr img{display:block;width:100%;height:auto}
 /* gota (notch) de feltro na cor do relato, pendurada no alto da janela, com a foto dentro */
 .ft{position:absolute;border-radius:50%;overflow:hidden;z-index:3;left:50%;translate:-50% 0;width:calc(78px*var(--gs));height:calc(78px*var(--gs));top:calc(var(--nt) + (var(--cy) - 39px)*var(--gs))}.ft img{width:100%;height:100%;object-fit:cover;display:block}.ft::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 2px 4px rgba(60,30,10,.35),inset 0 0 0 1px rgba(60,30,10,.18)}
+.ft .ini{display:grid;place-items:center;width:100%;height:100%;background:#F6ECD9;color:var(--ic,#C85A1E);font:800 calc(30px*var(--gs))/1 "Baloo 2",sans-serif;letter-spacing:.02em}
 .gota{position:absolute;left:50%;translate:-50% 0;top:calc(var(--nt) - var(--up)*var(--gs));width:calc(var(--gw)*var(--gs));height:auto;z-index:2;filter:drop-shadow(0 2px 2px rgba(50,25,8,.42)) drop-shadow(0 7px 9px rgba(50,25,8,.28))}
 .anel{position:absolute;left:50%;translate:-50% 0;z-index:3;width:calc((78px + 2*var(--at))*var(--gs));height:auto;top:calc(var(--nt) + (var(--cy) - 39px)*var(--gs) - var(--at)*var(--gs));filter:drop-shadow(0 1.5px 1.5px rgba(50,25,8,.4)) drop-shadow(0 4px 5px rgba(50,25,8,.22))}.ft{z-index:4!important}
 .faixa{display:none;position:absolute;left:16px;right:16px;top:var(--nt);height:calc(14px*var(--gs));z-index:1;background:var(--feltro) 0 0/calc(150px*var(--gs));border-radius:10px 10px 0 0;box-shadow:0 3px 3px rgba(60,30,10,.3)}
@@ -36,7 +37,7 @@ html:not(.emb) .x{display:none}
 <main class="win" role="dialog" aria-modal="true" aria-labelledby="nm"><button class="x" type="button" aria-label="Fechar"><svg viewBox="0 0 44 44"></svg></button>
 <div class="faixa"></div><img class="gota" alt=""><img class="anel" alt=""><div class="ft"><img alt=""></div><img class="src" alt=""><div class="cab"><h1 class="nm" id="nm"></h1><span class="vi"></span></div>
 <div class="pr" tabindex="0"><img alt=""></div></main>
-<script>
+<script src="relatos.js"></script><script>
 function xsvg(k){const id='bw'+k;
  const V={1:{r:20,d:.6,x:6.5,w:3.4,c:'#D86A28'},2:{r:20,d:.6,x:8,w:3.6,c:'#D86A28'},3:{r:20,d:.6,x:6.5,w:2.4,c:'#D86A28'},4:{r:20,d:.6,x:6.5,w:3.4,c:'#B8521A'},5:{r:20,d:.6,x:5,w:4.6,c:'#D86A28'},6:{r:20,d:.6,x:6.5,w:3.4,c:'#C95E22',deep:1}}[k];
  const X=(s,w,c,dy=0)=>`<path d="M${22-s} ${22-s+dy}L${22+s} ${22+s+dy}M${22+s} ${22-s+dy}L${22-s} ${22+s+dy}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
@@ -53,24 +54,36 @@ function xsvg(k){const id='bw'+k;
 /* Relatos (mesma ordem do site). Cada um usa a gota de feltro na cor do card (rg<forma><cor>.webp). print: imagem do relato; tela: 'cel' ou 'pc'; w/h: tamanho do print */
 const COR={o:'#E8701E',g:'#4F8C2B',b:'#2F8FD0',y:'#E6A817',p:'#E2457E'},SN={whatsapp:'WhatsApp',instagram:'Instagram',gmail:'e-mail'};
 const PR={whatsapp:['assets/print-cel-whatsapp.webp','cel',720,1560],instagram:['assets/print-cel-instagram.webp','cel',720,1560],gmail:['assets/print-pc-gmail.webp','pc',1600,1000]};
-const REL=[['Ana Paula','o','whatsapp'],['Ricardo M.','g','instagram'],['Juliana S.','b','gmail'],['Fernanda L.','y','instagram'],['Patrícia R.','p','whatsapp'],['Marcos e Família','g','gmail']];
-const Q=new URLSearchParams(location.search),i=Math.max(0,Math.min(REL.length-1,+Q.get('i')||0)),o=Q.get('o')||'2',[nome,k,src]=REL[i],[print,tela,pw,ph]=PR[src];
-const w=document.querySelector('.win');w.style.setProperty('--cor',COR[k]);w.style.setProperty('--feltro',`url(assets/rf-${k}.webp)`);
-const C='1',A='5';document.querySelector('.gota').src=`assets/rg3${C}${k}.webp`;document.querySelector('.anel').src=`assets/rdisco${A}.webp`;w.style.setProperty('--at',A+'px');
-document.querySelector('.ft img').src='assets/rel-foto'+(i+1)+'.jpg';document.querySelector('.ft img').alt='Foto de '+nome;document.getElementById('nm').textContent=nome;
-const s=document.querySelector('.src');s.src='assets/src2-'+src+'.webp';s.alt='Recebido pelo '+SN[src];document.querySelector('.vi').textContent='Relato recebido pelo '+SN[src];
-const im=document.querySelector('.pr img');im.src=print;im.width=pw;im.height=ph;im.alt='Print do relato de '+nome+' recebido pelo '+SN[src];
-/* a janela acompanha a largura do print: celular estreita, computador larga */
-const pr=document.querySelector('.pr');
+const RD=window.RELATOS||[],REL=RD.map(r=>[r.nome,r.cor,r.origem]);
+const Q=new URLSearchParams(location.search),w=document.querySelector('.win'),pr=document.querySelector('.pr'),ft=document.querySelector('.ft'),FTI='<img alt="">';
+const C='1',A='5';document.querySelector('.anel').src=`assets/rdisco${A}.webp`;w.style.setProperty('--at',A+'px');
+const SRCI={whatsapp:'src3-whatsapp',instagram:'src2-instagram',gmail:'src2-gmail'};
+let tela='cel',pw=720,ph=1560;
+/* a janela acompanha a largura do print e o print cabe inteiro, sem rolagem */
 const larg=()=>{const bp=Math.min(28,Math.max(10,innerWidth*.03)),pad=Math.min(34,Math.max(22,innerWidth*.034)),gs=innerWidth<600?1:1.22,
   maxw=Math.min(tela==='cel'?400:Math.min(pw,960),innerWidth-2*bp-2*pad);
   w.style.setProperty('--pw',Math.max(maxw,0)+'px');w.style.setProperty('--prw',maxw+'px');
-  /* altura que sobra para o print, descontando o alto da janela e o rolinho da dobra */
   const livre=innerHeight-2*bp-14*gs-pr.offsetTop-pad-4;
   const prw=Math.max(140,Math.min(maxw,livre*pw/ph));w.style.setProperty('--prw',prw+'px')};
-larg();addEventListener('resize',larg);if(document.fonts)document.fonts.ready.then(larg);
+function mostra(i){i=Math.max(0,Math.min(REL.length-1,+i||0));const [nome,k,src]=REL[i];let print;
+ [print,tela,pw,ph]=RD[i].print?[('assets/'+RD[i].print[0]),RD[i].print[1],RD[i].print[2],RD[i].print[3]]:PR[src];
+ w.style.setProperty('--cor',COR[k]);document.querySelector('.gota').src=`assets/rg3${C}${k}.webp`;
+ if(RD[i].foto){ft.innerHTML=FTI;const fi=ft.querySelector('img');fi.src='assets/'+RD[i].foto;fi.alt='Foto de '+nome}
+ else{ft.innerHTML='<b class="ini" aria-hidden="true">'+nome.split(/\s+/).filter(Boolean).map(p=>p[0]).filter((c,j,a)=>j===0||j===a.length-1).join('').toUpperCase()+'</b>';ft.style.setProperty('--ic',COR[k])}
+ document.getElementById('nm').textContent=nome;
+ const s=document.querySelector('.src');s.src='assets/'+SRCI[src]+'.webp';s.alt='Recebido via '+SN[src];document.querySelector('.vi').textContent='Relato recebido via '+SN[src];
+ const im=document.querySelector('.pr img');im.width=pw;im.height=ph;im.src=print;im.alt='Print do relato de '+nome+' recebido via '+SN[src];
+ larg()}
+mostra(Q.get('i'));addEventListener('resize',larg);if(document.fonts)document.fonts.ready.then(larg);
 document.querySelector('.x svg').innerHTML=xsvg(1);
 (function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})();
-if(window.EMB){let s=0;const fecha=()=>{if(s)return;s=1;document.documentElement.classList.add('sai');setTimeout(()=>parent.postMessage({rl:'fechar'},'*'),230)};
- document.querySelector('.x').onclick=fecha;document.addEventListener('click',e=>{if(!e.target.closest('.win'))fecha()});document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});document.querySelector('.x').focus()}
+if(window.EMB){let s=0;const H=document.documentElement;
+ /* a janela fica pronta e escondida; o site manda qual relato mostrar */
+ const reanima=()=>{[document.body,w].forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''})};
+ const fecha=()=>{if(s)return;s=1;H.classList.add('sai');setTimeout(()=>parent.postMessage({rl:'fechar'},'*'),230)};
+ addEventListener('message',e=>{const d=e.data;if(!d||e.source!==parent)return;
+  if(d.rl==='abre'){mostra(d.i);s=0;H.classList.remove('sai');reanima();setTimeout(()=>document.querySelector('.x').focus({preventScroll:true}),30)}
+  if(d.rl==='carrega'){RD.forEach(r=>{if(r.foto)new Image().src='assets/'+r.foto;if(r.print)new Image().src='assets/'+r.print[0]});['o','g','b','y','p'].forEach(c=>new Image().src='assets/rg3'+C+c+'.webp');Object.values(SRCI).forEach(n=>new Image().src='assets/'+n+'.webp');Object.values(PR).forEach(p=>new Image().src=p[0])}});
+ document.querySelector('.x').onclick=fecha;document.addEventListener('click',e=>{if(!e.target.closest('.win'))fecha()});document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+ if(!Q.has('pre'))document.querySelector('.x').focus();parent.postMessage({rl:'pronto'},'*')}
 </script></body></html>

@@ -356,7 +356,7 @@ async function abre(){vez++;paraVoo();fase=0;forca=0;extra=0;const v=vez;ocup=tr
  saindo=false;$('redondos').getAnimations().forEach(a=>a.cancel());pop.classList.remove('sai');pop.inert=false;$('volta').hidden=true;pa=pv=pAlvo=0;cancelAnimationFrame(pRaf);pRaf=0;perto=0;medir();poe(855);
  cam.getAnimations().forEach(a=>a.cancel());cam.style.visibility='visible';
  /* entrada: a roleta sobe aos poucos de fora da tela, já girando */
- if(!menos){cam.animate([{translate:`0 ${H-topoO+PH*R*s0+40}px`},{translate:'0 0'}],{duration:2300,easing:'cubic-bezier(.22,.62,.25,1)',fill:'backwards'});$('redondos').animate([{opacity:0},{opacity:1}],{duration:500,delay:1300,fill:'backwards'})}
+ if(!menos){cam.animate([{translate:`0 ${H-topoO+PH*R*s0+40}px`},{translate:'0 0'}],{duration:2300,easing:'cubic-bezier(.22,.62,.25,1)',fill:'backwards'});cam.animate([{opacity:0},{opacity:1}],{duration:1700,easing:'cubic-bezier(.3,.1,.4,1)',fill:'backwards'});$('redondos').animate([{opacity:0},{opacity:1}],{duration:500,delay:1300,fill:'backwards'})}
  await girar(-810,3000);if(v!==vez)return;mostra(0);await camAnima(1,760);if(v!==vez)return;ocup=false}
 let saindo=false;
 /* fechar: o contrário da entrada — afasta e a roleta desce para fora da tela rolando no outro sentido */
