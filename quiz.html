@@ -20,7 +20,7 @@ header button[aria-pressed=true]{background:#B84A12;border-color:#B84A12;color:#
 #cam{visibility:hidden;position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
 .somb{position:absolute;left:calc(var(--R)*-.985);top:calc(var(--R)*.015);width:calc(var(--R)*1.97);height:calc(var(--R)*1.97);border-radius:50%;box-shadow:0 3px 4px rgba(20,15,5,.45),0 22px 40px rgba(15,20,8,.5)}
 #giro{position:absolute;left:0;top:var(--R);width:0;height:0;will-change:transform}
-#giro>img{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2);max-width:none;display:block}
+#giro>img,#giro>canvas{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2);max-width:none;display:block}
 #miolo{position:absolute;left:calc(var(--R)*-.17);top:calc(var(--R)*.825);width:calc(var(--R)*.34);max-width:none;z-index:6;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(40,22,8,.5)) drop-shadow(0 9px 12px rgba(40,22,8,.38))}
 #pont{position:absolute;z-index:9;height:var(--ph);top:calc(var(--ph)*-.83);width:calc(var(--ph)*.6905);left:calc(var(--ph)*-.345);max-width:none;transform-origin:50% 34.6%;will-change:transform;pointer-events:none;filter:drop-shadow(0 2px 1.5px rgba(40,22,8,.5)) drop-shadow(0 7px 8px rgba(40,22,8,.35))}
 /* conteúdo dentro da cor */
@@ -517,4 +517,9 @@ Promise.race([Promise.all([document.fonts.load('900 20px Nunito'),document.fonts
 </script><style>#ppf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:5000;background:transparent;color-scheme:normal}</style>
 <script>(function(){let f=null,ult=null;window.abrePolitica=()=>{if(f)return;ult=document.activeElement;f=document.createElement('iframe');f.id='ppf';f.title='Política de Privacidade';f.src='politica.html?embed=1';document.body.appendChild(f);f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}})};
 addEventListener('message',e=>{if(f&&e.source===f.contentWindow&&e.data&&e.data.pp==='fechar'){f.remove();f=null;ult&&ult.focus&&ult.focus({preventScroll:true})}});
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-politica]');if(a){e.preventDefault();e.stopPropagation();abrePolitica()}},true)})();</script><script>(function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})()</script></body></html>
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-politica]');if(a){e.preventDefault();e.stopPropagation();abrePolitica()}},true)})();</script><script>(function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})()</script><script>/* a roleta vira um "quadro pintado" (canvas): o celular guarda a pintura pronta e só gira o quadro,
+   sem redesenhar a imagem a cada giro (era isso que fazia a roleta sumir em quadrados) */
+(function(){const im=document.querySelector('#giro>img');if(!im)return;
+ const pinta=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.setAttribute('aria-hidden','true');im.replaceWith(c)}catch(e){}};
+ const pronto=()=>(im.decode?im.decode():Promise.resolve()).then(pinta,pinta);
+ if(im.complete&&im.naturalWidth)pronto();else im.addEventListener('load',pronto,{once:true})})();</script></body></html>
