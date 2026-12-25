@@ -2618,7 +2618,7 @@ const VOL=.3,FI=1.6,FO=1.8,red=matchMedia('(prefers-reduced-motion: reduce)').ma
 const A=new Audio('assets/musica.mp3');A.preload='none';A.loop=false;
 let ctx=null,g=null,quer=true,tocando=false,saindo=false;
 try{if(localStorage.getItem('sc-mus')==='off')quer=false}catch(e){}
-const liga=()=>{if(ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;ctx=new C();const s=ctx.createMediaElementSource(A);g=ctx.createGain();g.gain.value=0;s.connect(g);g.connect(ctx.destination)}catch(e){ctx=null}};
+const liga=()=>{if(ctx||/Firefox\//.test(navigator.userAgent))return;try{   /* v137: no Firefox a música vai direto pelo <audio> (o caminho pelo AudioContext ficava mudo) */const C=window.AudioContext||window.webkitAudioContext;ctx=new C();const s=ctx.createMediaElementSource(A);g=ctx.createGain();g.gain.value=0;s.connect(g);g.connect(ctx.destination)}catch(e){ctx=null}};
 const vol=(v,t)=>{if(g&&ctx){const n=ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(v,n+t)}else{A.volume=v}};
 const K=document.createElement('button');K.type='button';K.className='sr sbMk';b.after(K);
 const mostra=()=>{M.classList.toggle('on',tocando);K.setAttribute('aria-pressed',tocando?'true':'false');K.textContent=tocando?'Pausar a música de fundo':'Tocar a música de fundo'};mostra();
@@ -2711,14 +2711,17 @@ const cedo=()=>setTimeout(cria,1500);if(document.readyState==='complete')cedo();
 const resolve=(e,v)=>{const cs=getComputedStyle(e);let s=String(v),k=0;while(/var\(/.test(s)&&k++<5)s=s.replace(/var\((--[\w-]+)(?:,([^()]*))?\)/g,(m,n,d)=>(cs.getPropertyValue(n).trim()||(d||'0px').trim()));return s};
 const KR={};const regra=n=>{if(n in KR)return KR[n];KR[n]=null;for(const s of document.styleSheets){let rs;try{rs=s.cssRules}catch(e){continue}
   for(const r of rs){if(r.type===7&&r.name===n)KR[n]=r;else if(r.cssRules)for(const q of r.cssRules)if(q.type===7&&q.name===n)KR[n]=q}}return KR[n]};
-const refaz=()=>{document.getAnimations().forEach(a=>{if(!a.animationName||a.__ff||!a.effect||!a.effect.target)return;const R=regra(a.animationName);if(!R)return;
+const refaz=()=>{document.getAnimations().forEach(a=>{if(!a.animationName||a.__ff||!a.effect||!a.effect.target)return;if(a.effect.getTiming().iterations!==Infinity)return;const R=regra(a.animationName);if(!R)return;
  const e=a.effect.target,fr=[];let tem=false;
- for(const k of R.cssRules){const o={};for(let i=0;i<k.style.length;i++){const p=k.style[i];if(p.startsWith('--')){o[p]=resolve(e,k.style.getPropertyValue(p).trim());tem=true}}
+ let misto=false;for(const k of R.cssRules){const o={};for(let i=0;i<k.style.length;i++){const p=k.style[i];if(p.startsWith('--')){o[p]=resolve(e,k.style.getPropertyValue(p).trim());tem=true}else if(p!=='animation-timing-function')misto=true}
   k.keyText.split(',').forEach(x=>{x=x.trim();const off=x==='from'?0:x==='to'?1:parseFloat(x)/100;fr.push(Object.assign({offset:off},o))})}
- if(!tem)return;fr.sort((p,q)=>p.offset-q.offset);if(fr.some(f=>Object.keys(f).some(p=>p!=='offset'&&!String(f[p]).trim())))return;
+ if(!tem||misto)return;fr.sort((p,q)=>p.offset-q.offset);if(fr.some(f=>Object.keys(f).some(p=>p!=='offset'&&!String(f[p]).trim())))return;
  let ez='ease';try{ez=a.effect.getKeyframes()[0].easing||ez}catch(_){}fr.forEach(f=>f.easing=ez);
  const tm=a.effect.getTiming();try{const b=e.animate(fr,{duration:tm.duration,delay:tm.delay,iterations:tm.iterations,direction:tm.direction,fill:tm.fill});b.__ff=1;b.currentTime=a.currentTime;if(a.playState==='paused')b.pause();a.__ff=1;a.cancel()}catch(err){}})};
-const marca=()=>{refaz();document.getAnimations().forEach(a=>{const e=a.effect&&a.effect.target;if(!e||!e.style||e.dataset.ffl)return;const t=a.effect.getTiming?a.effect.getTiming():{};if(t.iterations===Infinity){e.style.willChange='transform';e.dataset.ffl='1'}})};
+/* v137: no Firefox, só anima o que está na tela (o resto fica pausado), para sobrar fôlego e as animações rodarem lisas */
+const vis=new WeakMap();const io=new IntersectionObserver(es=>{es.forEach(x=>{vis.set(x.target,x.isIntersecting);x.target.getAnimations().forEach(a=>{try{if(a.effect.getTiming().iterations!==Infinity)return;x.isIntersecting?(a.playState==='paused'&&a.__fp&&(a.__fp=0,a.play())):(a.playState==='running'&&(a.__fp=1,a.pause()))}catch(_){}})})},{rootMargin:'150px 0px'});
+const vigia=()=>document.getAnimations().forEach(a=>{const e=a.effect&&a.effect.target;if(e&&!e.__io&&a.effect.getTiming().iterations===Infinity){e.__io=1;io.observe(e)}});
+const marca=()=>{refaz();vigia();document.getAnimations().forEach(a=>{const e=a.effect&&a.effect.target;if(!e||!e.style||e.dataset.ffl)return;const t=a.effect.getTiming?a.effect.getTiming():{};if(t.iterations===Infinity){e.style.willChange='transform';e.dataset.ffl='1'}})};
 const vai=()=>{marca();setTimeout(marca,2500);setTimeout(marca,6000)};if(document.readyState==='complete')vai();else addEventListener('load',vai);addEventListener('scroll',()=>{clearTimeout(vai.t);vai.t=setTimeout(marca,400)},{passive:true})})();</script>
 </body>
 </html>
