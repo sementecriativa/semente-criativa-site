@@ -313,8 +313,17 @@ function medir(){W=palco.clientWidth;H=palco.clientHeight;cel=W<600;
  const f=(i,x)=>{const e=$(i);if(e){e.style.left=x-b/2+'px';e.style.top=y+'px';e.style.setProperty('--h',b+'px')}};f('fecha',W/2+dx);f('volta',W/2-dx);camera(perto)}
 /* e = 0 roleta inteira, 1 perto. Roda, logo e ponteiro usam a mesma escala */
 function camera(e,x=extra){perto=e;extra=x;const s=Math.pow(s0,1-e),t=s0===1?e:(s-s0)/(1-s0),z=1+(Zr-1)*x,y=topoO+(topoZ-topoO)*t;cam.style.transform=`translate(${W/2}px,${y+(topoR-y)*x}px) scale(${s*z})`}
+/* o zoom da câmera vira uma animação pronta do navegador (mesmo movimento, quadro a quadro calculado antes):
+   assim o celular desenha a roleta uma vez no tamanho maior e não fica redesenhando a cada quadro (evita piscadas em quadrados) */
+const camE=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 function camAnima(ate,ms,xa=0){const de=perto,xd=extra,v=vez;if(menos||(de===ate&&xd===xa)){camera(ate,xa);return Promise.resolve()}
- return new Promise(ok=>{const t0=performance.now();(function f(t){if(v!==vez)return ok();const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;camera(de+(ate-de)*e,xd+(xa-xd)*e);p<1?requestAnimationFrame(f):ok()})(t0)})}
+ const N=Math.max(12,Math.round(ms/16)),K=[];for(let i=0;i<=N;i++){const e=camE(i/N);camera(de+(ate-de)*e,xd+(xa-xd)*e);K.push({transform:cam.style.transform})}
+ camera(ate,xa);perto=de;extra=xd;
+ let an;try{an=cam.animate(K,{duration:ms,easing:'linear'})}catch(e){camera(ate,xa);return Promise.resolve()}
+ const ponto=()=>{const e=camE(Math.min(1,Math.max(0,(an.currentTime||0)/ms)));return [de+(ate-de)*e,xd+(xa-xd)*e]};
+ return new Promise(ok=>{let feito=false;const acaba=(a,x)=>{if(feito)return;feito=true;clearInterval(vig);camera(a,x);an.cancel();ok()};
+  const vig=setInterval(()=>{if(v!==vez){const [a,x]=ponto();acaba(a,x)}else{const [a,x]=ponto();perto=a;extra=x}},40);
+  an.onfinish=()=>acaba(ate,xa);an.oncancel=()=>{if(!feito){const [a,x]=ponto();acaba(a,x)}}})}
 
 /* ---------- botões ---------- */
 const img=(m,ar)=>`url(assets/b-${m}-${ar}.webp)`;   /* n = feltro do ponteiro; g = verde da resposta escolhida */
