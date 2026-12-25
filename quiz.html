@@ -553,7 +553,7 @@ function qshPos(){const s=document.getElementById('qsh'),v=document.getElementBy
 function qshMonta(){const r=document.getElementById('redondos');if(!r||document.getElementById('qsh'))return;
  const I={cp:'Copiar o link',fb:'Facebook',ig:'Instagram',wh:'WhatsApp'};
  const s=document.createElement('div');s.id='qsh';
- s.innerHTML='<div class="bol">'+['wh','ig','fb','cp'].map((k,i)=>`<button type="button" class="${k}" data-k="${k}" style="--i:${i+1}" aria-label="${k==='cp'?I[k]:'Compartilhar no '+I[k]}" title="${I[k]}"><img src="assets/ir-${k}.png" alt=""></button>`).join('')+'</div><button type="button" class="shb" aria-label="Compartilhar o Quiz" aria-expanded="false"><img class="ab" src="assets/ic1m.png" alt=""><img class="fx" src="assets/ir-cima.png" alt=""></button>';
+ s.innerHTML='<div class="bol">'+['wh','ig','fb','cp'].map((k,i)=>`<button type="button" class="${k}" data-k="${k}" style="--i:${i+1}" aria-label="${k==='cp'?I[k]:'Compartilhar no '+I[k]}" title="${I[k]}"><img src="assets/ir-${k}.png" alt=""></button>`).join('')+'</div><button type="button" class="shb" aria-label="Compartilhar o Quiz" aria-expanded="false"><img class="ab" src="assets/ic1m.webp" alt=""><img class="fx" src="assets/ir-cima.png" alt=""></button>';
  r.appendChild(s);qshPos();requestAnimationFrame(()=>s.classList.add('desce'));
  new MutationObserver(qshPos).observe(r,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});
  const sh=s.querySelector('.shb'),bs=[...s.querySelectorAll('.bol button')];
