@@ -633,11 +633,17 @@ document.querySelectorAll('.rel2 .rlane').forEach((lane,li)=>{
       if(Z===4){c.style.opacity=(.1+.9*f).toFixed(3);c.style.filter=f<.99?`brightness(${(.35+.65*f).toFixed(3)})`:''}
       else if(Z===5){c.style.opacity=(.15+.85*f).toFixed(3);c.style.transform=`scale(${(.82+.18*f).toFixed(3)})`}
       else{c.style.opacity=(.2+.8*f).toFixed(3);c.style.filter=f<.99?`blur(${((1-f)*3.2).toFixed(2)}px)`:''}})};
+  /* v141: no Firefox, a flutuação dos cards é calculada no mesmo passo que move a faixa (antes eram dois relógios diferentes e a fila parecia pesada) */
+  let BO=null;const boia=now=>{if(!BO){BO=cards.map((c,k)=>{const cs=getComputedStyle(c),nm=cs.animationName.split(',').map(s=>s.trim()),du=cs.animationDuration.split(',').map(parseFloat),de=cs.animationDelay.split(',').map(parseFloat);
+      const iy=nm.indexOf('rqY'),ir=nm.indexOf('rqR');return {y:iy<0?0:du[iy]||4.7,yd:iy<0?0:de[iy]||0,r:ir<0?0:du[ir]||6.1,rd:ir<0?0:de[ir]||0,on:iy>=0||ir>=0}});
+    cards.forEach((c,k)=>{if(BO[k].on)c.style.animation='none'})}
+    const s=now/1000;cards.forEach((c,k)=>{const b=BO[k];if(!b.on)return;const vy=b.y?(1-Math.cos(2*Math.PI*((s-b.yd)/b.y)))/2:0,vr=b.r?(1-Math.cos(2*Math.PI*((s-b.rd)/b.r)))/2:0;
+      c.style.translate=(vy).toFixed(2)+'px '+(-5*vy).toFixed(2)+'px';c.style.rotate=(-.7+1.5*vr).toFixed(3)+'deg'})};
   function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
     if(tw){const k=Math.min(1,(now-tw.t0)/480),e=1-Math.pow(1-k,3);x=tw.from+(tw.to-tw.from)*e;if(k>=1)tw=null}
     else if(hold===Infinity&&!onArr&&fi_<0)hold=0;else if(!reduce&&(!hover||ign)&&now>hold&&!document.hidden&&!(window.__relHold&&window.__relHold())){x+=dirs[li]*sp*dt}
     if(sec2.classList.contains('fora')){last=performance.now();setTimeout(()=>requestAnimationFrame(frame),250);return}
-    wrap();trk.style.transform=FFX?`translateX(${x}px) rotate(.01deg)`:`translateX(${x}px)`;   /* v136: no Firefox, um giro mínimo evita que a faixa ande "de pixel em pixel" */edgeFx();requestAnimationFrame(frame)}
+    wrap();if(FFX)boia(now);trk.style.transform=FFX?`translateX(${x}px) rotate(.01deg)`:`translateX(${x}px)`;   /* v136: no Firefox, um giro mínimo evita que a faixa ande "de pixel em pixel" */edgeFx();requestAnimationFrame(frame)}
   requestAnimationFrame(frame);
 });
 const fit=()=>document.querySelectorAll('.rel2 .rqt').forEach(t=>{const p=t.querySelector('p'),nb=t.querySelector('b');nb.style.fontSize='';let nf=parseFloat(getComputedStyle(nb).fontSize),k=0;while(nb.scrollWidth>nb.clientWidth+1&&nf>11&&k++<30){nf-=.4;nb.style.fontSize=nf+'px'}p.style.fontSize='';let fs=parseFloat(getComputedStyle(p).fontSize),n=0;while(t.scrollHeight>t.clientHeight+1&&fs>10&&n++<30){fs-=.4;p.style.fontSize=fs+'px'}});
