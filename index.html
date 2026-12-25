@@ -2574,12 +2574,14 @@ const depois=()=>setTimeout(()=>livre(prepara),700);if(document.readyState==='co
 ['pointerover','touchstart','focusin'].forEach(v=>document.addEventListener(v,e=>{if(!f&&e.target.closest&&e.target.closest('.mc,[data-open="quiz"]'))prepara()},{passive:true}));
 /* link compartilhado (?produto=...) abre direto o jogo */
 const q=new URLSearchParams(location.search).get('produto');if(q&&/^[a-z]+$/.test(q)){if(document.readyState==='complete')abre(q);else addEventListener('DOMContentLoaded',()=>abre(q))}
-})();</script><!-- quiz na roleta v102 --><style>#qzf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2990;background:transparent;color-scheme:normal}</style>
+})();</script><!-- quiz na roleta v102 --><style>#qzf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2990;background:transparent;color-scheme:normal}html.qz-on body>*:not(#qzf){visibility:hidden!important}</style>
 <script>(function(){let f=null,ult=null,pre=false;const O=document.documentElement;
-window.fechaQuiz=ja=>{if(!f)return;const g=f;f=null;g.remove();O.style.overflow='';if(!ja&&ult&&ult.isConnected)ult.focus({preventScroll:true})};
+window.fechaQuiz=ja=>{if(!f)return;const g=f;f=null;O.classList.remove('qz-on');g.remove();O.style.overflow='';if(!ja&&ult&&ult.isConnected)ult.focus({preventScroll:true})};
 window.abreQuiz=el=>{if(f)return;ult=el;try{const A=window.AudioContext||window.webkitAudioContext;window.__qzAC=window.__qzAC||new A();window.__qzAC.resume()}catch(e){}
  f=document.createElement('iframe');f.id='qzf';f.title='Quiz: encontre seu jogo ideal';f.src='quiz.html';document.body.appendChild(f);O.style.overflow='hidden';f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}})};
 addEventListener('message',e=>{const d=e.data;if(!f||!d||!d.qz||e.source!==f.contentWindow)return;
+ /* com o Quiz aberto, o site de trás fica escondido: libera a memória de vídeo do celular para a roleta (evita piscadas) */
+ if(d.qz==='pronto')O.classList.add('qz-on');if(d.qz==='saindo'||d.qz==='jogo')O.classList.remove('qz-on');
  if(d.qz==='fechar')fechaQuiz(dlg.open);
  if(d.qz==='jogo'&&/^[a-z]+$/.test(d.id))abreProduto(d.id);
  if(d.qz==='contato')contato('Quero criar um jogo personalizado')});

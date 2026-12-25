@@ -23,7 +23,7 @@ header button[aria-pressed=true]{background:#B84A12;border-color:#B84A12;color:#
 /* camadas separadas: trocar o conteúdo de uma cor não obriga o celular a redesenhar a roleta inteira (piscadas em quadrados) */
 #giro>img{will-change:transform}
 .ct0{will-change:transform}
-.ct0 .it,.ct0 .mc{will-change:transform}
+.ct0 .mc{will-change:transform}
 #giro>img{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2);max-width:none;display:block}
 #miolo{position:absolute;left:calc(var(--R)*-.17);top:calc(var(--R)*.825);width:calc(var(--R)*.34);max-width:none;z-index:6;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(40,22,8,.5)) drop-shadow(0 9px 12px rgba(40,22,8,.38))}
 #pont{position:absolute;z-index:9;height:var(--ph);top:calc(var(--ph)*-.83);width:calc(var(--ph)*.6905);left:calc(var(--ph)*-.345);max-width:none;transform-origin:50% 34.6%;will-change:transform;pointer-events:none;filter:drop-shadow(0 2px 1.5px rgba(40,22,8,.5)) drop-shadow(0 7px 8px rgba(40,22,8,.35))}
@@ -461,10 +461,10 @@ async function abre(){vez++;paraVoo();fase=0;forca=0;extra=0;const v=vez;ocup=tr
  cam.getAnimations().forEach(a=>a.cancel());cam.style.visibility='visible';
  /* entrada: a roleta sobe aos poucos de fora da tela, já girando */
  if(!menos){cam.animate([{translate:`0 ${H-topoO+PH*R*s0+40}px`},{translate:'0 0'}],{duration:2300,easing:'cubic-bezier(.22,.62,.25,1)',fill:'backwards'});cam.animate([{opacity:0},{opacity:1}],{duration:1700,easing:'cubic-bezier(.3,.1,.4,1)',fill:'backwards'});$('redondos').animate([{opacity:0},{opacity:1}],{duration:500,delay:1300,fill:'backwards'})}
- await girar(-810,3000);if(v!==vez)return;mostra(-1);await camAnima(1,760);if(v!==vez)return;ocup=false;if(matchMedia('(hover:hover) and (pointer:fine)').matches&&ct)ct.querySelector('input').focus({preventScroll:true})}
+ await girar(-810,3000);if(v!==vez)return;mostra(-1);await camAnima(1,760);if(v!==vez)return;ocup=false;conta({qz:'pronto'});if(matchMedia('(hover:hover) and (pointer:fine)').matches&&ct)ct.querySelector('input').focus({preventScroll:true})}
 let saindo=false;
 /* fechar: o contrário da entrada — afasta e a roleta desce para fora da tela rolando no outro sentido */
-async function fechar(){if(saindo||pop.classList.contains('sai'))return;fechaPaises();saindo=true;const v=++vez;ocup=true;paraVoo();pop.inert=true;
+async function fechar(){if(saindo||pop.classList.contains('sai'))return;conta({qz:'saindo'});fechaPaises();saindo=true;const v=++vez;ocup=true;paraVoo();pop.inert=true;
  if(!menos){const y=parseFloat((getComputedStyle(cam).translate.split(' ')[1])||0)||0;cam.getAnimations().forEach(a=>a.cancel());cam.style.translate=`0 ${y}px`;
   $('redondos').animate([{opacity:getComputedStyle($('redondos')).opacity},{opacity:0}],{duration:260,fill:'forwards'});
   if(perto>0){camAnima(0,520);await espera(380);if(v!==vez)return}
@@ -474,6 +474,8 @@ async function fechar(){if(saindo||pop.classList.contains('sai'))return;fechaPai
  pop.classList.add('sai');avisa({qz:'fechar'})}
 /* conversa com a página do site */
 const avisa=m=>{if(parent===window){location.href='./';return}parent.postMessage(m,location.origin==='null'?'*':location.origin)};
+/* só informa o site (não navega quando o Quiz está aberto sozinho) */
+const conta=m=>{if(parent!==window)parent.postMessage(m,location.origin==='null'?'*':location.origin)};
 /* a foto vale como o botão: mesmo clique, e o botão reage junto quando o mouse ou o dedo está nela */
 ['pointerover','pointerout','pointerdown','pointerup','pointercancel'].forEach(ev=>pop.addEventListener(ev,e=>{const p=e.target.closest('.pola');if(!p||p.contains(e.relatedTarget))return;const b=p.parentNode.querySelector('.btn'),toque=e.pointerType==='touch';
  if(ev==='pointerover'&&!toque){p.classList.add('on');b.classList.add('on')}else if(ev==='pointerdown'){p.classList.add('pr');b.classList.add('on','pr')}else if(ev==='pointerup'||ev==='pointercancel'){p.classList.remove('pr');b.classList.remove('pr');if(toque)b.classList.remove('on')}else if(ev==='pointerout'){p.classList.remove('on','pr');b.classList.remove('on','pr')}}));
