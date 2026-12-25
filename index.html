@@ -1589,13 +1589,13 @@ const load=()=>B||(B=fetch('sons/t_continuo.wav').then(r=>r.arrayBuffer()).then(
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{ac();load()},{once:true,capture:true}));
 const on=()=>{try{return localStorage.getItem('sc-som')!=='0'}catch(e){return true}};
 const ok=()=>on()&&AC&&AC.state==='running';
-const stop=()=>{if(!L)return;const n=AC.currentTime,l=L;L=null;l.g.gain.cancelScheduledValues(n);l.g.gain.setTargetAtTime(0,n,TC);setTimeout(()=>{try{l.src.stop()}catch(e){}},TC*6000)};
+const stop=()=>{if(!L)return;const n=AC.currentTime,l=L;L=null;l.g.gain.setTargetAtTime(0,n,TC);   /* v134: sem cancelScheduledValues (no Firefox ele fazia o volume pular e soava como tapa) */setTimeout(()=>{try{l.src.stop()}catch(e){}},TC*6000)};
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest(SEL);
  if(!el||!ok()){lx=null;stop();return}
  const now=performance.now();if(lx===null){lx=e.clientX;ly=e.clientY;lt=now;return}
  const v=Math.hypot(e.clientX-lx,e.clientY-ly)/Math.max(8,now-lt);lx=e.clientX;ly=e.clientY;lt=now;sp=sp*.6+v*.4;
  const k=Math.min(1.3,Math.max(.35,sp/.6));
- const go=()=>{if(!L)return;const n=AC.currentTime;L.g.gain.cancelScheduledValues(n);L.g.gain.setTargetAtTime(VOL*k,n,.03)};
+ const go=()=>{if(!L)return;const n=AC.currentTime;L.g.gain.setTargetAtTime(VOL*k,n,.03)};
  if(!L)load().then(b=>{if(L||!ok())return;const src=AC.createBufferSource(),g=AC.createGain();src.buffer=b;src.loop=true;g.gain.value=0;src.connect(g).connect(AC.destination);src.start(0,Math.random()*b.duration);L={src,g};go()}).catch(()=>{});else go();
  clearTimeout(tm);tm=setTimeout(stop,STOP)},{passive:true});
 document.addEventListener('pointerout',e=>{const el=e.target.closest(SEL);if(el&&!el.contains(e.relatedTarget)){lx=null;stop()}});
@@ -2704,5 +2704,9 @@ addEventListener('message',e=>{if(!f||e.source!==f.contentWindow||!e.data)return
  if(e.data.rl==='fechar'){f.classList.add('esc');f.setAttribute('aria-hidden','true');f.tabIndex=-1;ult&&ult.focus&&ult.focus({preventScroll:true})}});
 const cedo=()=>setTimeout(cria,1500);if(document.readyState==='complete')cedo();else addEventListener('load',cedo);
 })();</script>
+<script>/* v134: no Firefox do computador, cada peça que flutua vira uma camada própria: ela só se move, sem redesenhar o feltro a cada quadro (antes ficava parecendo stop-motion) */
+(function(){if(!/Firefox\//.test(navigator.userAgent)||!matchMedia('(pointer:fine)').matches||!document.getAnimations)return;
+const marca=()=>{document.getAnimations().forEach(a=>{const e=a.effect&&a.effect.target;if(!e||!e.style||e.dataset.ffl)return;const t=a.effect.getTiming?a.effect.getTiming():{};if(t.iterations===Infinity){e.style.willChange='transform';e.dataset.ffl='1'}})};
+const vai=()=>{marca();setTimeout(marca,2500);setTimeout(marca,6000)};if(document.readyState==='complete')vai();else addEventListener('load',vai);addEventListener('scroll',()=>{clearTimeout(vai.t);vai.t=setTimeout(marca,400)},{passive:true})})();</script>
 </body>
 </html>
