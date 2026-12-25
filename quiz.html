@@ -339,7 +339,7 @@ function erros(f,quais=[]){let pri=null;for(const n of ['nome','tel','email','ok
 function combina(){const sc={};resp.forEach((r,i)=>Object.entries(Q[i].o[r][1]).forEach(([a,b])=>sc[a]=(sc[a]||0)+b));
  const l=P.map(p=>[p,p[1].reduce((s,t)=>s+(sc[t]||0),0)]).sort((a,b)=>b[1]-a[1]);return (forca?l.slice(0,forca):l.filter(x=>x[1]>=3)).map(x=>x[0])}
 /* tela 1: agradecimento */
-function final(q,lw){const yc=.40,yv=.262,ext=.215,hc=.108,hv=cel?44/R:.074;
+function final(q,lw){try{if(window.__scPre&&!final.pre){final.pre=1;combina().forEach(p=>__scPre(p[4]+'-c.jpg',480))}}catch(e){}const yc=.40,yv=.262,ext=.215,hc=.108,hv=cel?44/R:.074;
  return q(lw,.8)+`<h2 tabindex="-1">Agradecemos as suas respostas!</h2><p>Elas serão muito importantes para o desenvolvimento do novo jogo para sua família!</p></div>`+itC([0,yc,4.9,hc],'pos3',`data-ext="${ext}"`)+it([0,yv,4.9,hv],'n','Ver sugestões que também combinam com vocês','data-v="1"')}
 /* melhor arrumação para n cards numa área: testa todas as colunas e fica com a de cards maiores */
 function arruma(n,aw,ah,g,max){let m=null;for(let c=1;c<=n;c++){const l=Math.ceil(n/c),w=Math.min((aw-(c-1)*g)/c,(ah-(l-1)*g)/l*220/322,max);if(!m||w>m.w+.5)m={c,l,w}}return m}
@@ -350,7 +350,7 @@ function sugestoes(q){const rk=combina(),n=rk.length,z=n>2?Zr:1;
  const cabe=k=>arruma(k,cel?(W-24)/z:Math.min(R*.94,(W-44)/z),R*(cel?.768:.765)-base,g,R*.27),alt=a=>a.l*a.w*322/220+(a.l-1)*g;
  if(n>2){A=cabe(n);const sobe=Math.max(0,alt(cabe(3))-alt(A));base+=sobe;yb+=sobe/R}else A={c:n,l:1,w:cel?Math.min((W-48)/2,R*.27):Math.min(R*.295,300)};
  const w=A.w,hc=w*322/220;
- const cards=rk.map((p,i)=>{const l=Math.floor(i/A.c),nl=Math.min(A.c,n-l*A.c),x=(i%A.c-(nl-1)/2)*(w+g),y=base+(A.l-1-l)*(hc+g)+hc/2;return `<div class="it" style="left:${x}px;top:${-y}px;width:${w}px"><button class="mc ${p[3]}" data-j="${p[0]}" aria-label="${p[0]}. Porque ${p[2]}."><span class="mcbg"></span><span class="art2"><img src="assets/${p[4]}-c.jpg" alt="${p[5]}"></span><span class="lab"><span>${p[6]}</span></span><span class="pq"><span>Porque ${p[2]}.</span></span></button></div>`}).join('');
+ const cards=rk.map((p,i)=>{const l=Math.floor(i/A.c),nl=Math.min(A.c,n-l*A.c),x=(i%A.c-(nl-1)/2)*(w+g),y=base+(A.l-1-l)*(hc+g)+hc/2;return `<div class="it" style="left:${x}px;top:${-y}px;width:${w}px"><button class="mc ${p[3]}" data-j="${p[0]}" aria-label="${p[0]}. Porque ${p[2]}."><span class="mcbg"></span><span class="art2"><img src="assets/${p[4]}-c.jpg" data-w="480" alt="${p[5]}"></span><span class="lab"><span>${p[6]}</span></span><span class="pq"><span>Porque ${p[2]}.</span></span></button></div>`}).join('');
  return q(cel?(W-36)/z:R*.86,.8)+`<span class="nq">Sugestões para vocês</span><h2 tabindex="-1" style="font-size:calc(var(--fq)*${n?.72:.95}${n>2&&cel?'/'+(z*.94).toFixed(3):''})">${t}</h2></div>`+cards+itC([0,n?yb:.5,4.9,bh/R],'pos1')}
 /* foto com o canto cortado por dentro da costura, como na página principal */
 const SNIP={cg:['tr',44],cb:['tl',34]};

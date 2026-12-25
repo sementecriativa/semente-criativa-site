@@ -9,8 +9,8 @@
   var LARG = { capa: 900, capa_celular: 800, produto: 1200, relato_foto: 400, relato_print: 1200, hero: 1600 };
   var mapa = null, ruins = {};
 
-  function endereco(r) {
-    var w = LARG[r.tipo];
+  function endereco(r, wq) {
+    var w = wq || LARG[r.tipo];
     return 'https://lh3.googleusercontent.com/d/' + r.drive_id + (w ? '=w' + w : '');
   }
   function nome(v) {
@@ -33,7 +33,7 @@
     el.setAttribute('data-local', v);
     el.referrerPolicy = 'no-referrer'; // o Drive recusa pedidos vindos de "localhost"
     if (el.tagName === 'IMG' && !el.__sc) { el.__sc = 1; el.addEventListener('error', function () { volta(el); }); }
-    el.setAttribute(at, endereco(r));
+    el.setAttribute(at, endereco(r, +el.getAttribute('data-w') || 0));
   }
   function varre(raiz) {
     if (!raiz.querySelectorAll) return;
@@ -41,6 +41,9 @@
     var l = raiz.querySelectorAll('img[src*="assets/"],source[srcset*="assets/"]');
     for (var i = 0; i < l.length; i++) troca(l[i]);
   }
+  /* para pré-carregar: devolve o endereço do Drive (ou a cópia do site) de um arquivo */
+  window.__scUrl = function (n, w) { var r = mapa && mapa[n]; return r && !ruins[n] ? endereco(r, w) : 'assets/' + n; };
+  window.__scPre = function (n, w) { var i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = window.__scUrl(n, w); return i; };
   function usa(lista) {
     mapa = {};
     for (var i = 0; i < lista.length; i++) mapa[lista[i].arquivo_site] = lista[i];
