@@ -20,32 +20,29 @@
   const anims = on => document.getAnimations().forEach(a => { try { if (a.effect.getTiming().iterations === Infinity) on ? a.play() : a.pause(); } catch (e) {} });
   const testa = async (nome) => { await espera(800); const r = await mede(3000); log(nome.padEnd(42, '.') + ' ' + String(r.fps).padStart(3) + ' qps  (p95 ' + r.p95 + ' ms, pior ' + r.max + ' ms)'); return r; };
 
+  const KR = {};
+  const regra = n => { if (n in KR) return KR[n]; KR[n] = null; for (const s of document.styleSheets) { let rs; try { rs = s.cssRules } catch (e) { continue } for (const r of rs) { if (r.type === 7 && r.name === n) KR[n] = r; else if (r.cssRules) for (const q of r.cssRules) if (q.type === 7 && q.name === n) KR[n] = q } } return KR[n] };
+  const ehVar = a => { if (a.__ff) return true; if (!a.animationName) return false; const R = regra(a.animationName); if (!R) return false; for (const k of R.cssRules) for (let i = 0; i < k.style.length; i++) if (k.style[i].startsWith('--')) return true; return false };
+  const inf = a => { try { return a.effect.getTiming().iterations === Infinity } catch (e) { return false } };
+  const naTela = a => { const e = a.effect && a.effect.target; if (!e || !e.getBoundingClientRect) return true; const r = e.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50 };
+  let parados = [];
+  const para = f => { document.getAnimations().forEach(a => { if (inf(a) && a.playState === 'running' && f(a)) { a.pause(); parados.push(a) } }) };
+  const volta = () => { parados.forEach(a => { try { a.play() } catch (e) {} }); parados = [] };
+  const vaiRel = () => { const r = document.querySelector('.rel2') || document.getElementById('relatos'); if (r) scrollTo(0, r.getBoundingClientRect().top + scrollY - 80) };
+  const conta = () => { const A = document.getAnimations().filter(inf); return A.length + ' infinitas (' + A.filter(ehVar).length + ' de --x/--y/--r, ' + A.filter(a => !naTela(a)).length + ' fora da tela)' };
+
   async function roda() {
     document.body.appendChild(P);
-    P.textContent = 'Diagnóstico Semente Criativa — ' + (navigator.userAgent.match(/(Firefox|Chrome)\/[\d.]+/) || [''])[0] + '  tela ' + innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio;
-    const rel = document.getElementById('relatos');
-    if (rel) rel.scrollIntoView({ block: 'center' });
-    await espera(2500);
+    P.textContent = 'Diagnóstico 2 — ' + (navigator.userAgent.match(/(Firefox|Chrome)\/[\d.]+/) || [''])[0] + '  tela ' + innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio;
+    vaiRel(); await espera(2500); vaiRel(); await espera(1500); vaiRel();
     log('(quanto mais perto de 60 qps, mais liso)');
-    await testa('1. Normal');
-    css('dg1', '*,*::before,*::after{filter:none!important}');
-    await testa('2. Sem filtros (feltro/sombras)');
-    tira('dg1');
-    anims(false);
-    await testa('3. Sem flutuação (animações paradas)');
-    anims(true);
-    css('dg2', 'body>*:not(#relatos):not(.rel2):not(header){visibility:hidden!important}');
-    await testa('4. Só a seção dos relatos');
-    tira('dg2');
-    css('dg3', '.rel2 .rq,.rel2 .rq *{filter:none!important;box-shadow:none!important}');
-    await testa('5. Cards dos relatos sem sombra/filtro');
-    tira('dg3');
-    css('dg4', '[data-ffl]{will-change:auto!important}');
-    await testa('6. Sem as camadas extras do Firefox');
-    tira('dg4');
-    css('dg5', '.rel2 .rtrk{will-change:transform}');
-    await testa('7. Faixa como camada própria');
-    tira('dg5');
+    log(conta());
+    vaiRel(); await testa('1. Normal');
+    para(ehVar); vaiRel(); await testa('2. Sem as flutuações --x/--y/--r'); volta();
+    para(a => !ehVar(a)); vaiRel(); await testa('3. Sem as outras animações infinitas'); volta();
+    para(a => !naTela(a)); vaiRel(); await testa('4. Sem as animações fora da tela'); volta();
+    para(a => ehVar(a) && !naTela(a)); vaiRel(); await testa('5. Sem --x/--y/--r fora da tela'); volta();
+    para(() => true); vaiRel(); await testa('6. Tudo parado'); volta();
     log('\nPronto. Pode me avisar no chat.');
   }
   if (document.readyState === 'complete') setTimeout(roda, 3000); else addEventListener('load', () => setTimeout(roda, 3000));
