@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><script src="imagens.js"></script>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://lh3.googleusercontent.com; media-src 'self' blob:; connect-src 'self' https://lqmrofasqklhssndxqep.supabase.co; frame-src 'self' https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="imagens.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Semente Criativa — janela dos materiais: ideias polaroid</title>
@@ -940,7 +940,7 @@ function anim(){const a=S.An,els=[...document.querySelectorAll('.peca')];   /* a
 const letras=Promise.all(['400 16px Nunito','800 16px Nunito','900 16px Nunito','400 16px Cabin','700 16px Caveat','800 16px "Baloo 2"'].map(f=>document.fonts.load(f).catch(()=>{})));
 const feltro=new Promise(r=>pzPronta()?r():document.addEventListener('feltpronto',r,{once:true}));
 const limite=ms=>new Promise(r=>setTimeout(r,ms)),FOTOS=[];
-const foto=s=>{const i=new Image();i.src='assets/'+s;FOTOS.push(i);return i.decode().catch(()=>{})};
+const foto=s=>{const i=new Image();i.src='assets/'+s.replace(/\.mp4$/,'.jpg');/* vídeo: só a capa; o vídeo baixa quando a pessoa chega nele */FOTOS.push(i);return i.decode().catch(()=>{})};
 const base=['jan-f1.webp','jan-c2.webp','pol3.webp','polf2.webp','btn-fw-l4.png','cs-dsc.png','rd-n.webp','ic1m.png','rd-n1.webp','i4-ca.png'].map(foto);
 let aberta=false;window.jogoAtual=()=>cur;
 const pronto=Promise.race([Promise.all([letras,feltro]),limite(6000)]);
