@@ -1312,5 +1312,6 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('.win,.lightbox,.toast,#lightbox'))fechar()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const lb=document.getElementById('lightbox');if(lb&&lb.classList.contains('on'))return;fechar()}});
 })();
-</script><script>(function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})()</script></body>
+</script><script>(function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})()</script><script>/* v133: o primeiro toque dentro do pop-up também libera a música do site */(function(){if(parent===window)return;const f=()=>{try{parent.postMessage({toque:1},location.origin==='null'?'*':location.origin)}catch(e){}};['pointerup','keydown'].forEach(v=>addEventListener(v,f,{capture:true,passive:true}))})()</script>
+</body>
 </html>

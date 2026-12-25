@@ -573,4 +573,5 @@ function qshMonta(){const r=document.getElementById('redondos');if(!r||document.
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&s.classList.contains('mostra')){e.stopImmediatePropagation();fecha();sh.focus({preventScroll:true})}},true);}
 if(document.getElementById('redondos')&&document.getElementById('volta'))qshMonta();
 </script>
+<script>/* v133: o primeiro toque dentro do pop-up também libera a música do site */(function(){if(parent===window)return;const f=()=>{try{parent.postMessage({toque:1},location.origin==='null'?'*':location.origin)}catch(e){}};['pointerup','keydown'].forEach(v=>addEventListener(v,f,{capture:true,passive:true}))})()</script>
 </body></html>

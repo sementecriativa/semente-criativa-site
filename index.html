@@ -2504,7 +2504,9 @@ const put=()=>{b.style.setProperty('--sx',x.toFixed(1)+'px');b.style.setProperty
 const setSide=()=>{b.classList.toggle('L',side==='L');b.classList.toggle('R',side==='R')};
 const home=()=>{x=sideX(side);y=clampY(topMin()+(vh()-szH()-16-topMin())*fy);setSide();put()};
 let drag=false,tw=0;home();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth}if(!drag&&!tw)home()});addEventListener('load',home);
-new MutationObserver(()=>{if(!drag&&!tw)home()}).observe(H,{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if(!drag&&!tw)home()}).observe(H,{attributes:true,attributeFilter:['class','style']});
+/* v133: quando um pop-up trava a rolagem, a barra de rolagem some e a tela fica mais larga: a aba volta a encostar na borda */
+let lcw=vw();const reborda=()=>{const c=vw();if(c!==lcw){lcw=c;if(!drag&&!tw)home()}};if(window.ResizeObserver)new ResizeObserver(reborda).observe(H);setInterval(reborda,500);
 const SO=()=>{const m=H.className.match(/oSt(\d)/);return m?+m[1]:1};
 let st=0;addEventListener('scroll',()=>{if(drag||tw)return;b.classList.add('scr');clearTimeout(st);st=setTimeout(()=>{b.classList.remove('scr');const o=SO();
  if(o===3)setTimeout(()=>W.animate([{transform:'scaleX(1)'},{transform:'scaleX(1.1)'},{transform:'scaleX(1)'}],{duration:380,easing:'ease-out'}),220);
@@ -2626,9 +2628,15 @@ const para=(t)=>{tocando=false;mostra();vol(0,t||.5);const a=A;setTimeout(()=>{i
 A.addEventListener('timeupdate',()=>{if(!tocando||saindo||!A.duration)return;if(A.duration-A.currentTime<FO){saindo=true;vol(0,Math.max(.2,A.duration-A.currentTime))}});
 A.addEventListener('ended',()=>{if(!tocando)return;A.currentTime=0;saindo=false;if(g)g.gain.value=0;A.play().then(()=>vol(VOL,FI)).catch(()=>{})});
 /* começa no primeiro toque na página (se a pessoa não tiver pausado antes) */
-const primeiro=e=>{removeEventListener('pointerdown',primeiro,true);removeEventListener('keydown',primeiro,true);
- if(e&&e.target===K)return;if(e&&e.target&&e.target.closest&&e.target.closest('#sbF')&&e.clientX!==undefined&&noBotao(e))return;if(quer&&!tocando)toca()};
-addEventListener('pointerdown',primeiro,true);addEventListener('keydown',primeiro,true);
+/* v133: no celular o toque só "vale" para som no fim do toque (pointerup/touchend/click); tenta em cada um até conseguir */
+const EV=['pointerdown','pointerup','touchend','click','keydown'],tira=()=>EV.forEach(v=>removeEventListener(v,primeiro,true));
+const primeiro=e=>{if(!quer||tocando){if(!quer)tira();return}
+ if(e&&e.target===K)return tira();if(e&&e.target&&e.target.closest&&e.target.closest('#sbF')&&e.clientX!==undefined&&noBotao(e))return tira();
+ liga();if(ctx&&ctx.state==='suspended')ctx.resume();if(!g)A.volume=0;
+ A.play().then(()=>{tira();tocando=true;saindo=false;vol(VOL,FI);mostra()}).catch(()=>{})};
+EV.forEach(v=>addEventListener(v,primeiro,true));
+/* toque dentro de um pop-up (janela, Quiz, relato) também conta */
+addEventListener('message',e=>{if(e.data&&e.data.toque&&quer&&!tocando)primeiro()});
 /* aba escondida: pausa; ao voltar, continua */
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(tocando){para(.3);quer=true;volta=true}}else if(volta){volta=false;toca()}});let volta=false;
 /* botão: só vale o toque sem arrastar */

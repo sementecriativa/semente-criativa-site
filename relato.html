@@ -90,4 +90,5 @@ if(window.EMB){let s=0,abreN=0;const H=document.documentElement;
   if(d.rl==='carrega'){RD.forEach(r=>{if(r.foto)new Image().src='assets/'+r.foto;if(r.print)new Image().src='assets/'+r.print[0]});['o','g','b','y','p'].forEach(c=>new Image().src='assets/rg3'+C+c+'.webp');Object.values(SRCI).forEach(n=>new Image().src='assets/'+n+'.webp');Object.values(PR).forEach(p=>new Image().src=p[0])}});
  document.querySelector('.x').onclick=fecha;document.addEventListener('click',e=>{if(!e.target.closest('.win'))fecha()});document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
  if(!Q.has('pre'))document.querySelector('.x').focus();parent.postMessage({rl:'pronto'},'*')}
-</script></body></html>
+</script><script>/* v133: o primeiro toque dentro do pop-up também libera a música do site */(function(){if(parent===window)return;const f=()=>{try{parent.postMessage({toque:1},location.origin==='null'?'*':location.origin)}catch(e){}};['pointerup','keydown'].forEach(v=>addEventListener(v,f,{capture:true,passive:true}))})()</script>
+</body></html>
