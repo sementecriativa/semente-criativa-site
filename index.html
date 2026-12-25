@@ -596,7 +596,7 @@ const REL=(window.RELATOS||[]).map(r=>[r.nome,r.card]),RD=window.RELATOS||[];
 const q=new URLSearchParams(location.search),opt=k=>q.get(k)||({M:'8'}[k]||'1');
 const M=+opt('M'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sec2=document.querySelector('.rel2');const sp=M>=3?40:24,dirs=M===1?[-1,-1]:[-1,1];let holdA=false;
-const KC=RD.map(r=>r.cor),INI=n=>n.split(/\s+/).filter(Boolean).map(p=>p[0]).filter((c,k,a)=>k===0||k===a.length-1).join('').toUpperCase();const card=(r,i)=>`<article class="rq k-${KC[i]} i${i}"><div class="rbg"></div><div class="rqf">${RD[i].foto?`<img src="assets/${RD[i].foto}" alt="Foto de ${r[0]}" loading="lazy">`:`<b class="rqi" aria-hidden="true">${INI(r[0])}</b>`}</div><div class="rqt"><b>${r[0]}</b><p>“${r[1]}”</p></div><img class="rqs" src="assets/src2-${SRC[i]}.webp" alt="Relato recebido via ${SN[SRC[i]]}" title="Recebido via ${SN[SRC[i]]}"></article>`;
+const KC=RD.map(r=>r.cor),INI=n=>n.split(/\s+/).filter(Boolean).map(p=>p[0]).filter((c,k,a)=>k===0||k===a.length-1).join('').toUpperCase();const card=(r,i)=>`<article class="rq k-${KC[i]} i${i}"><div class="rbg"></div><div class="rqf">${RD[i].foto?`<img src="assets/${RD[i].foto}" alt="Foto de ${r[0]}" decoding="sync">`:`<b class="rqi" aria-hidden="true">${INI(r[0])}</b>`}</div><div class="rqt"><b>${r[0]}</b><p>“${r[1]}”</p></div><img class="rqs" src="assets/src2-${SRC[i]}.webp" alt="Relato recebido via ${SN[SRC[i]]}" title="Recebido via ${SN[SRC[i]]}"></article>`;
 const H1=Math.ceil(RD.length/2),orders=[RD.map((_,k)=>k).slice(0,H1),RD.map((_,k)=>k).slice(H1)];const SRC=RD.map(r=>r.origem),SN={whatsapp:'WhatsApp',instagram:'Instagram',gmail:'e-mail (Gmail)'};
 document.querySelectorAll('.rel2 .rlane').forEach((lane,li)=>{
   const trk=lane.querySelector('.rtrk'),rv=lane.querySelector('.rv');const one=orders[li].map(i=>card(REL[i],i)).join('');
@@ -2706,7 +2706,19 @@ const cedo=()=>setTimeout(cria,1500);if(document.readyState==='complete')cedo();
 })();</script>
 <script>/* v134: no Firefox do computador, cada peça que flutua vira uma camada própria: ela só se move, sem redesenhar o feltro a cada quadro (antes ficava parecendo stop-motion) */
 (function(){if(!/Firefox\//.test(navigator.userAgent)||!matchMedia('(pointer:fine)').matches||!document.getAnimations)return;
-const marca=()=>{document.getAnimations().forEach(a=>{const e=a.effect&&a.effect.target;if(!e||!e.style||e.dataset.ffl)return;const t=a.effect.getTiming?a.effect.getTiming():{};if(t.iterations===Infinity){e.style.willChange='transform';e.dataset.ffl='1'}})};
+/* v135: o Firefox não anima suave as propriedades --x/--y/--r quando o quadro-chave usa var(): ele pula de uma ponta para a outra (o "tranco").
+   Aqui cada uma dessas animações é refeita com os valores já calculados, do mesmo jeito e no mesmo ponto em que estava. */
+const resolve=(e,v)=>{const cs=getComputedStyle(e);let s=String(v),k=0;while(/var\(/.test(s)&&k++<5)s=s.replace(/var\((--[\w-]+)(?:,([^()]*))?\)/g,(m,n,d)=>(cs.getPropertyValue(n).trim()||(d||'0px').trim()));return s};
+const KR={};const regra=n=>{if(n in KR)return KR[n];KR[n]=null;for(const s of document.styleSheets){let rs;try{rs=s.cssRules}catch(e){continue}
+  for(const r of rs){if(r.type===7&&r.name===n)KR[n]=r;else if(r.cssRules)for(const q of r.cssRules)if(q.type===7&&q.name===n)KR[n]=q}}return KR[n]};
+const refaz=()=>{document.getAnimations().forEach(a=>{if(!a.animationName||a.__ff||!a.effect||!a.effect.target)return;const R=regra(a.animationName);if(!R)return;
+ const e=a.effect.target,fr=[];let tem=false;
+ for(const k of R.cssRules){const o={};for(let i=0;i<k.style.length;i++){const p=k.style[i];if(p.startsWith('--')){o[p]=resolve(e,k.style.getPropertyValue(p).trim());tem=true}}
+  k.keyText.split(',').forEach(x=>{x=x.trim();const off=x==='from'?0:x==='to'?1:parseFloat(x)/100;fr.push(Object.assign({offset:off},o))})}
+ if(!tem)return;fr.sort((p,q)=>p.offset-q.offset);if(fr.some(f=>Object.keys(f).some(p=>p!=='offset'&&!String(f[p]).trim())))return;
+ let ez='ease';try{ez=a.effect.getKeyframes()[0].easing||ez}catch(_){}fr.forEach(f=>f.easing=ez);
+ const tm=a.effect.getTiming();try{const b=e.animate(fr,{duration:tm.duration,delay:tm.delay,iterations:tm.iterations,direction:tm.direction,fill:tm.fill});b.__ff=1;b.currentTime=a.currentTime;if(a.playState==='paused')b.pause();a.__ff=1;a.cancel()}catch(err){}})};
+const marca=()=>{refaz();document.getAnimations().forEach(a=>{const e=a.effect&&a.effect.target;if(!e||!e.style||e.dataset.ffl)return;const t=a.effect.getTiming?a.effect.getTiming():{};if(t.iterations===Infinity){e.style.willChange='transform';e.dataset.ffl='1'}})};
 const vai=()=>{marca();setTimeout(marca,2500);setTimeout(marca,6000)};if(document.readyState==='complete')vai();else addEventListener('load',vai);addEventListener('scroll',()=>{clearTimeout(vai.t);vai.t=setTimeout(marca,400)},{passive:true})})();</script>
 </body>
 </html>
