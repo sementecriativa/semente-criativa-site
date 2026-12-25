@@ -778,6 +778,34 @@ window.pzPiece=function(el,o){
   for(let j=0;j<nT;j++){const x=rr()*w,y=rr()*h,a=rr()*6.28,l=1+rr()*(S.tl||3),lt=rr()>.5?1.18:.82;
    out.strokeStyle=`rgba(${Math.min(255,cr*lt)|0},${Math.min(255,cg*lt)|0},${Math.min(255,cb*lt)|0},.45)`;out.lineWidth=.4;out.beginPath();out.moveTo(x,y);out.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);out.stroke()}}
  out.restore()};
+/* v130: textos das peças sempre dentro do contorno (lê o formato real da peça no canvas e afasta/encolhe o texto) */
+window.pzFit=function(pcs,R){
+ const M=Math.max(8,R*.6);
+ pcs.forEach(el=>{
+  const cv=el.querySelector(':scope>canvas.pzs');if(!cv||!cv.width)return;
+  const kids=[...el.children].filter(k=>k.tagName!=='CANVAS'&&k.tagName!=='svg');
+  kids.forEach(k=>{k.style.zoom='';k.style.marginLeft=''});
+  let px;try{px=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data}catch(e){return}
+  const cr=cv.getBoundingClientRect(),sx=cv.width/cr.width,sy=cv.height/cr.height,W=cv.width;
+  const eb=el.getBoundingClientRect();
+  /* borda esquerda e direita de verdade da peça numa faixa de altura (em px da tela) */
+  const bordas=(y0,y1)=>{let L=-1e9,Rt=1e9;
+   for(let y=Math.max(0,Math.floor((y0-cr.top)*sy));y<=Math.min(cv.height-1,Math.ceil((y1-cr.top)*sy));y+=2){
+    let a=-1,b=-1;const o=y*W*4;for(let x=0;x<W;x++)if(px[o+x*4+3]>128){a=x;break}
+    for(let x=W-1;x>=0;x--)if(px[o+x*4+3]>128){b=x;break}
+    if(a<0)continue;L=Math.max(L,cr.left+a/sx);Rt=Math.min(Rt,cr.left+b/sx)}
+   return [L,Math.min(Rt,eb.right)]};
+  const linhas=()=>{const out=[];el.querySelectorAll('b,.mn,.sb,.preco,.sm').forEach(n=>{const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects())if(q.width>1)out.push(q)});return out};
+  let pl=0,z=1;
+  for(let k=0;k<10;k++){
+   let falta=0,sobra=0;
+   for(const q of linhas()){const [L,Rt]=bordas(q.top+2,q.bottom-2);falta=Math.max(falta,L+M-q.left);sobra=Math.max(sobra,q.right-(Rt-M))}
+   if(falta<=.5&&sobra<=.5)break;
+   if(falta>.5)pl+=falta;
+   if(sobra>.5||falta>.5&&k>2){z=Math.max(.72,z-.05)}
+   kids.forEach(k=>{k.style.zoom=z;k.style.marginLeft=(pl/z)+'px'})}
+ })}
+
 {const desenha=window.pzPiece,G=new Map();window.pzPronta=()=>!!TEX;
 const chave=(el,o)=>[window.jogoAtual&&jogoAtual(),el.offsetWidth,el.offsetHeight,!!TEX,devicePixelRatio,JSON.stringify(o)].join('|');
 window.pzPiece=(el,o)=>{if(window.SO_MEDE){SO_MEDE.push([el,o]);return}const k=chave(el,o),v=el.querySelector(':scope>canvas.pzs');let c=G.get(k);
@@ -915,7 +943,7 @@ function render(){const p=P[cur],F=FONT[S.Fo],pe=1;document.documentElement.data
    e.im=IMP[S.Im][0];e.lean=IMP[S.Im][1];e.ks=S.Ks;return e};
   pcs.forEach((el,i)=>{const e=E(i);el.classList.toggle('sl',e.l===-1);el.classList.toggle('st',e.t===-1)});
   requestAnimationFrame(()=>{
-   pcs.forEach((el,i)=>{const c=C3[i];el.style.setProperty('--c2',C3[i]);pzPiece(el,{c,e:E(i),R,st:S.Fe,seed:3+i*5})});
+   pcs.forEach((el,i)=>{const c=C3[i];el.style.setProperty('--c2',C3[i]);pzPiece(el,{c,e:E(i),R,st:S.Fe,seed:3+i*5})});const fit=()=>window.pzFit&&pzFit(pcs,R);fit();setTimeout(fit,350);setTimeout(fit,1200);
    const a=ds.getBoundingClientRect(),fx=el=>{const b=el.getBoundingClientRect();return (b.left+b.width/2-a.left)/a.width},f=mob?fx(pcs[n-1]):fx(pcs[1]),tps=mob?null:[fx(pcs[1]),fx(pcs[n-1])];
    const dc=DC[S.Dc];ds._pz={c:dc[0],e:{t:-1,tp:f,tps,tk:mob?'v'+(n-1):null,tks:mob?null:['d1','d'+(n-1)],im:IMP[S.Im][0],lean:IMP[S.Im][1],ks:S.Ks,r:0,l:0,b:0,c:[0,0,1,1]},R,st:{cush:13,lomb:4.5,tex:dc[1],mott:dc[2],top:0},seed:41};lerMais(ds);pzPiece(ds,ds._pz);anim()})});
  compartilhar(p);carrossel();
