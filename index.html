@@ -7,6 +7,19 @@
 <title>Semente Criativa</title>
 <meta name="description" content="Semente Criativa: jogos e experiências que aproximam pessoas pelo brincar. Jogos que aproximam. Conversas que ficam.">
 <link rel="icon" type="image/png" href="assets/icone.png">
+<link rel="canonical" href="https://sementecriativa.github.io/semente-criativa-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semente Criativa">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Semente Criativa">
+<meta property="og:description" content="Semente Criativa: jogos e experiências que aproximam pessoas pelo brincar. Jogos que aproximam. Conversas que ficam.">
+<meta property="og:url" content="https://sementecriativa.github.io/semente-criativa-site/">
+<meta property="og:image" content="https://sementecriativa.github.io/semente-criativa-site/assets/og/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Semente Criativa: jogos que aproximam, conversas que ficam, sobre fundo de feltro">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800;900&family=Cabin:wght@500&display=swap" rel="stylesheet">
@@ -2573,6 +2586,7 @@ const livre=window.requestIdleCallback?c=>requestIdleCallback(c,{timeout:2500}):
 const depois=()=>setTimeout(()=>livre(prepara),700);if(document.readyState==='complete')depois();else addEventListener('load',depois);
 ['pointerover','touchstart','focusin'].forEach(v=>document.addEventListener(v,e=>{if(!f&&e.target.closest&&e.target.closest('.mc,[data-open="quiz"]'))prepara()},{passive:true}));
 /* link compartilhado (?produto=...) abre direto o jogo */
+if(new URLSearchParams(location.search).has('quiz')){const z=()=>setTimeout(()=>window.abreQuiz&&abreQuiz(null),400);if(document.readyState==='complete')z();else addEventListener('load',z)}
 const q=new URLSearchParams(location.search).get('produto');if(q&&/^[a-z]+$/.test(q)){if(document.readyState==='complete')abre(q);else addEventListener('DOMContentLoaded',()=>abre(q))}
 })();</script><!-- quiz na roleta v102 --><style>#qzf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2990;background:transparent;color-scheme:normal}html.qz-atras #qzf{visibility:hidden!important}</style>
 <script>(function(){let f=null,ult=null,pre=false;const O=document.documentElement;

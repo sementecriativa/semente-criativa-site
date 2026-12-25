@@ -152,7 +152,28 @@ header button[aria-pressed=true]{background:#B84A12;border-color:#B84A12;color:#
 .rd .ct{padding:0}.rd .ct img{margin:0;width:calc(var(--h)*.66);height:calc(var(--h)*.66)}
 #volta .ct img{transform:scaleX(-1)}#volta.hov .ct img{transform:scaleX(-1) translateX(4px)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:50px}
-#volta,#fecha{position:absolute;z-index:12}#volta[hidden]{display:none}
+#volta,#fecha{position:absolute;z-index:12}
+/* v129: compartilhar o Quiz (mesmo botão e bolinhas da janela dos jogos; abre para baixo) */
+#qsh{position:absolute;z-index:13;width:var(--qb);height:var(--qb)}
+#qsh button{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#qsh button::before{content:"";position:absolute;inset:-19%;background:var(--rd) center/100% 100% no-repeat;filter:drop-shadow(0 1.5px 1px rgba(40,22,8,.55)) drop-shadow(0 6px 6px rgba(60,35,15,.38));pointer-events:none}
+#qsh button>img{position:relative;z-index:1;width:74%;height:74%;object-fit:contain;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+#qsh .shb{--rd:url(assets/rd-n1.webp);z-index:2}
+#qsh .shb>img{grid-area:1/1}
+#qsh .shb>.ab{width:66%;height:66%}
+#qsh .shb>.fx{opacity:0;transform:rotate(-90deg)}
+#qsh.mostra .shb{--rd:url(assets/rd-o.webp)}
+#qsh.mostra .shb>.ab{opacity:0;transform:rotate(90deg)}
+#qsh.mostra .shb>.fx{opacity:1;transform:none}
+#qsh .shb::after{content:"";position:absolute;inset:8%;border-radius:50%;z-index:-1;opacity:0;box-shadow:0 0 16px 6px #ff8a3a;pointer-events:none;transition:opacity .3s}
+#qsh.mostra .shb::after{opacity:1}
+#qsh .bol button{opacity:0;visibility:hidden;transform:translateY(0) rotate(0turn) scale(.3);transition:transform .5s cubic-bezier(.5,-.45,.6,1),opacity .2s .32s,visibility 0s .52s}
+#qsh.mostra .bol button{opacity:1;visibility:visible;transform:translateY(calc(var(--i)*(var(--qb) + 6px))) rotate(calc(var(--r,1)*-1turn)) scale(1);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s,visibility 0s}
+#qsh .cp{--rd:url(assets/rd-y.webp);--r:2}#qsh .fb{--rd:url(assets/rd-f.webp)}#qsh .ig{--rd:url(assets/rd-i.webp)}#qsh .wh{--rd:url(assets/rd-w.webp)}
+#qsh.desce{transition:top .45s cubic-bezier(.3,1.4,.5,1)}
+@media (prefers-reduced-motion:reduce){#qsh button,#qsh button>img,#qsh.desce{transition:none!important}}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#volta[hidden]{display:none}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#3C1D19;color:#fff;font:900 14px Nunito;padding:11px 17px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:calc(100vw - 32px);width:max-content;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:599px){header{padding:6px 8px;gap:4px}header b{font-size:11px;line-height:1.05;width:50px;margin:0}header button{white-space:nowrap;padding:3px 6px;font-size:11.5px;min-height:34px}.gp{gap:4px;margin:0}header{flex-wrap:nowrap;align-items:stretch}.gps{display:grid;gap:4px}header #reab{font-size:0;width:44px;padding:0}header #reab::before{content:"↻";font-size:22px}}
 </style></head><body>
@@ -220,7 +241,7 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.no
 <script>
 /* ===== sons de tecido (gravações reais do site): ao clicar = trecho médio; ao passar o mouse = farfalhar contínuo que segue a velocidade do mouse ===== */
 (function(){
-const ALVO='.btn,.mc,.pola';
+const ALVO='.btn,.mc,.pola,#qsh button';
 let AC=null;try{AC=parent!==window&&parent.__qzAC||null}catch(e){}const BUF={};
 const ac=()=>{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
 const get=n=>BUF[n]||(BUF[n]=fetch('sons/'+n+'.wav').then(r=>r.arrayBuffer()).then(ab=>new Promise((ok,no)=>ac().decodeAudioData(ab,ok,no))));
@@ -312,7 +333,7 @@ function medir(){W=palco.clientWidth;H=palco.clientHeight;cel=W<600;
  const st=pop.style,F=(n,v)=>st.setProperty(n,v),lim=(a,x,b)=>Math.max(a,Math.min(b,x))+'px';
  F('--R',R+'px');topoR=cel?26:24;Zr=Math.max(1,cel?(H-topoR)/.825/R:Math.min((H-topoR)/R,W<1024?1.32:9));F('--ph',PH*R+'px');F('--fq',cel?lim(20,W*.062,27):lim(19,R*.042,34));F('--fn',cel?'16px':lim(14,R*.03,20));
  const b=cel?52:62,dx=cel?W/2-b/2-12:Math.min(W/2-b/2-16,Ro*1.0),y=cel?10:16;
- const f=(i,x)=>{const e=$(i);if(e){e.style.left=x-b/2+'px';e.style.top=y+'px';e.style.setProperty('--h',b+'px')}};f('fecha',W/2+dx);f('volta',W/2-dx);camera(perto)}
+ const f=(i,x)=>{const e=$(i);if(e){e.style.left=x-b/2+'px';e.style.top=y+'px';e.style.setProperty('--h',b+'px')}};f('fecha',W/2+dx);f('volta',W/2-dx);window.QS={x:W/2+dx-b/2,y,b};window.qshPos&&qshPos();camera(perto)}
 /* e = 0 roleta inteira, 1 perto. Roda, logo e ponteiro usam a mesma escala */
 function camera(e,x=extra){perto=e;extra=x;const s=Math.pow(s0,1-e),t=s0===1?e:(s-s0)/(1-s0),z=1+(Zr-1)*x,y=topoO+(topoZ-topoO)*t;cam.style.transform=`translate(${W/2}px,${y+(topoR-y)*x}px) scale(${s*z})`}
 function camAnima(ate,ms,xa=0){const de=perto,xd=extra,v=vez;if(menos||(de===ate&&xd===xa)){camera(ate,xa);return Promise.resolve()}
@@ -324,7 +345,7 @@ const bt=(m,ar,h,txt,dados,letra,seta=m!=='o')=>`<button class="btn noar ${m}" s
 function pinta(b,m){b.classList.remove('n','g');b.classList.add(m);b.style.setProperty('--img',img(m,b.style.getPropertyValue('--ar').trim()))}
 function redondos(){const m='n',h=$('volta')?$('volta').hidden:true;
  $('redondos').innerHTML=[['volta','Voltar à pergunta anterior','i4-ca'],['fecha','Fechar o quiz','x-ca']].map(([i,l,g])=>`<button class="btn noar rd ${m}" id="${i}" aria-label="${l}" type="button" style="--ar:1;--img:${img(m,1)}"><img src="assets/${g}.png" alt=""></button>`).join('');
- $('volta').hidden=h;$('redondos').querySelectorAll('.btn').forEach(feltro)}
+ $('volta').hidden=h;$('redondos').querySelectorAll('.btn').forEach(feltro);window.qshMonta&&qshMonta()}
 /* [x, altura, proporção, altura do botão] em frações do raio, a partir do centro */
 function lugares(n){
  if(cel){const w=Math.min(W-32,R*.6),d=n===6?.083:.104,ar=n===6?7:5.8;return Array.from({length:n},(_,i)=>[0,(n===6?.672:.63)-i*d,ar,w/ar/R])}
@@ -524,4 +545,32 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 (function(){const im=document.querySelector('#giro>img');if(!im)return;
  const pinta=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.setAttribute('aria-hidden','true');im.replaceWith(c)}catch(e){}};
  const pronto=()=>(im.decode?im.decode():Promise.resolve()).then(pinta,pinta);
- if(im.complete&&im.naturalWidth)pronto();else im.addEventListener('load',pronto,{once:true})})();</script></body></html>
+ if(im.complete&&im.naturalWidth)pronto();else im.addEventListener('load',pronto,{once:true})})();</script><script>
+/* v129: compartilhar o Quiz — mesmo botão e bolinhas da janela dos jogos, abrindo para baixo.
+   Em teste: fica embaixo do X (mais fácil de tocar no celular). */
+function qshPos(){const s=document.getElementById('qsh'),v=document.getElementById('volta'),QS=window.QS;if(!s||!QS)return;
+ const baixo=true; /* teste: sempre embaixo do X */s.style.setProperty('--qb',QS.b+'px');s.style.left=QS.x+'px';s.style.top=(baixo?QS.y+QS.b+Math.round(QS.b*.23):QS.y)+'px';}
+function qshMonta(){const r=document.getElementById('redondos');if(!r||document.getElementById('qsh'))return;
+ const I={cp:'Copiar o link',fb:'Facebook',ig:'Instagram',wh:'WhatsApp'};
+ const s=document.createElement('div');s.id='qsh';
+ s.innerHTML='<div class="bol">'+['wh','ig','fb','cp'].map((k,i)=>`<button type="button" class="${k}" data-k="${k}" style="--i:${i+1}" aria-label="${k==='cp'?I[k]:'Compartilhar no '+I[k]}" title="${I[k]}"><img src="assets/ir-${k}.png" alt=""></button>`).join('')+'</div><button type="button" class="shb" aria-label="Compartilhar o Quiz" aria-expanded="false"><img class="ab" src="assets/ic1m.png" alt=""><img class="fx" src="assets/ir-cima.png" alt=""></button>';
+ r.appendChild(s);qshPos();requestAnimationFrame(()=>s.classList.add('desce'));
+ new MutationObserver(qshPos).observe(r,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});
+ const sh=s.querySelector('.shb'),bs=[...s.querySelectorAll('.bol button')];
+ const fecha=()=>{if(!s.classList.contains('mostra'))return;bs.forEach((b,i)=>b.style.transitionDelay=`${(3-i)*45}ms,${(3-i)*45+320}ms,${(3-i)*45+520}ms`);s.classList.remove('mostra');sh.setAttribute('aria-expanded','false')};
+ sh.addEventListener('click',e=>{e.stopPropagation();if(s.classList.contains('mostra'))return fecha();bs.forEach((b,i)=>b.style.transitionDelay=(i*45)+'ms');s.classList.add('mostra');sh.setAttribute('aria-expanded','true')});
+ const url=()=>{let o;try{o=parent!==window?parent.location:location}catch(e){o=location}return o.origin+o.pathname.replace(/[^/]*$/,'')+'crie-seu-jogo.html'};
+ /* frase sugerida (aguarda aprovação do Mestre) */
+ const FR=n=>`Crie um jogo para sua família com a ${n?'*Semente Criativa*':'Semente Criativa'}! 🌱`;
+ const copia=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+ const toast=m=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+ bs.forEach(b=>b.addEventListener('click',async e=>{e.stopPropagation();fecha();const k=b.dataset.k,u=url();
+  if(k==='wh')window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(FR(1)+'\n\n'+u),'_blank','noopener');
+  else if(k==='fb'){const c=copia(FR());window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u),'_blank','noopener');if(await c)toast('Frase copiada: é só colar no post 🌱')}
+  else if(k==='cp'){if(matchMedia('(hover:none)').matches&&navigator.share){try{await navigator.share({title:'Crie seu jogo — Semente Criativa',text:FR()+'\n\n'+u});return}catch(er){if(er.name==='AbortError')return}}toast(await copia(u)?'Link do Quiz copiado 🌱':'Não foi possível copiar automaticamente')}
+  else{const c=copia(FR()+'\n\n'+u);window.open('https://www.instagram.com/','_blank','noopener');toast(await c?'Frase e link copiados: é só colar no Instagram 🌱':'Não foi possível copiar automaticamente')}}));
+ document.addEventListener('click',e=>{if(!e.target.closest('#qsh'))fecha()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&s.classList.contains('mostra')){e.stopImmediatePropagation();fecha();sh.focus({preventScroll:true})}},true);}
+if(document.getElementById('redondos')&&document.getElementById('volta'))qshMonta();
+</script>
+</body></html>

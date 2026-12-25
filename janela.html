@@ -837,7 +837,7 @@ function carrossel(){const c=document.querySelector('.pol.car');if(!c)return;con
  /* troca de foto só pelas setas e bolinhas; clicar na foto vai abrir em tela cheia (aguardando as instruções do Semente e Vida) */}
 /* ---------- compartilhar (adaptado do botão do Semente e Vida para os produtos) ---------- */
 const tr=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
-const ICS={ab:'<img class=ab src="assets/ic1m.png" alt="" draggable="false">',fx:'<img class=fx src="assets/ir-x.png" alt="" draggable="false">',cp:'<img src="assets/ir-cp.png" alt="" draggable="false">',fb:'<img src="assets/ir-fb.png" alt="" draggable="false">',ig:'<img src="assets/ir-ig.png" alt="" draggable="false">',wh:'<img src="assets/ir-wh.png" alt="" draggable="false">'};
+const ICS={ab:'<img class=ab src="assets/ic1m.png" alt="" draggable="false">',fx:'<img class=fx src="assets/ir-lado.png" alt="" draggable="false">',cp:'<img src="assets/ir-cp.png" alt="" draggable="false">',fb:'<img src="assets/ir-fb.png" alt="" draggable="false">',ig:'<img src="assets/ir-ig.png" alt="" draggable="false">',wh:'<img src="assets/ir-wh.png" alt="" draggable="false">'};
 /* frase aprovada pelo Mestre em 19/12/2026; o nome do jogo muda sozinho; negrito (*...*) só funciona no WhatsApp */
 const FRASE=(p,neg)=>`Olha que jogo gostoso para brincar em família: ${p.nome}, da ${neg?'*Semente Criativa*':'Semente Criativa'}! 🌱`;
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
@@ -852,7 +852,7 @@ setInterval(()=>{const t=S.Ti;if(t===3)tiFx('pula');if(t===4)tiFx('respira')},60
 setInterval(()=>{if(S.Ti===5)tiFx('pula')},8000);
 const fechaSh=()=>document.querySelectorAll('.acoes.mostra').forEach(a=>{if([1,2,5,6].includes(S.Ti))tiVolta();[...a.querySelectorAll('.bol button')].forEach((b,i)=>{const d=i*45;b.style.transitionDelay=`${d}ms,${d+320}ms,${d+520}ms,0ms`});a.classList.remove('mostra');a.querySelector('.shb').setAttribute('aria-expanded','false')});
 function compartilhar(p){const ac=document.querySelector('.acoes'),sh=document.getElementById('shr'),bol=ac.querySelector('.bol');
- const u=(()=>{try{if(EMB)return parent.location.origin+parent.location.pathname}catch(e){}return location.origin+location.pathname})()+'?produto='+cur,txtW=FRASE(p,1)+'\n\n'+u,txt=FRASE(p)+'\n\n'+u;
+ const u=(()=>{try{if(EMB)return parent.location.origin+parent.location.pathname}catch(e){}return location.origin+location.pathname})().replace(/[^/]*$/,'')+'jogo-'+cur+'.html',txtW=FRASE(p,1)+'\n\n'+u,txt=FRASE(p)+'\n\n'+u;
  sh.onclick=e=>{e.stopPropagation();const abrir=!ac.classList.contains('mostra');fechaSh();if(!abrir)return;ac.classList.add('mostra');sh.setAttribute('aria-expanded','true');
   [...bol.children].forEach((b,i)=>b.style.transitionDelay=((3-i)*45)+'ms')};
  bol.querySelectorAll('button').forEach(b=>b.onclick=async e=>{e.stopPropagation();fechaSh();const k=b.dataset.k;
