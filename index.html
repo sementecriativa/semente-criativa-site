@@ -217,8 +217,8 @@ html{--sbs:58px}@media(max-width:1023px){html{--sbs:54px}}@media(max-width:599px
 #sbF.drag{cursor:grabbing}
 #sbF .sbW{position:absolute;inset:0;display:block;transform-origin:50% 50%;will-change:transform;transition:translate var(--sbtd,.38s) cubic-bezier(.25,.8,.35,1)}
 #sbF.R .sbW{transform-origin:100% 50%}#sbF.L .sbW{transform-origin:0 50%}#sbF.ball .sbW{transform-origin:50% 50%}
-#sbF .sbBg,#sbF .sbBall{position:absolute;inset:0;background:var(--st,url(assets/som-st1.png)) center/contain no-repeat,var(--ft,url(assets/som-ft1.png)) center/contain no-repeat;filter:drop-shadow(0 1.5px 1px rgba(40,22,8,.5)) drop-shadow(0 6px 6px rgba(60,35,15,.18));transition:opacity .16s,filter .25s;opacity:.8}
-#sbF .sbBall{background-image:var(--sc,url(assets/som-sc1.png)),var(--fc,url(assets/som-fc1.png));opacity:0}
+#sbF .sbBg,#sbF .sbBall{position:absolute;inset:0;background:var(--st,url(assets/som-st5.png)) center/contain no-repeat,var(--ft,url(assets/som-ft1.png)) center/contain no-repeat;filter:drop-shadow(0 1.5px 1px rgba(40,22,8,.5)) drop-shadow(0 6px 6px rgba(60,35,15,.18));transition:opacity .16s,filter .25s;opacity:.8}
+#sbF .sbBall{background-image:var(--sc,url(assets/som-sc5.png)),var(--fc,url(assets/som-fc1.png));opacity:0}
 #sbF.L .sbBg{transform:scaleX(-1)}
 #sbF.ball .sbBall{opacity:.8}#sbF.ball .sbBg{opacity:0}#sbF.drag .sbBall{opacity:1}
 #sbF.drag .sbBall{filter:drop-shadow(0 3px 2px rgba(40,22,8,.35)) drop-shadow(0 16px 14px rgba(60,35,15,.28))}
@@ -1463,7 +1463,7 @@ const M=document.createElement('canvas');M.width=M.height=128;{const x=M.getCont
   im.data[k]=128+dx*f*127;im.data[k+1]=128+dy*f*127;im.data[k+2]=128;im.data[k+3]=255}x.putImageData(im,0,0)}
 const MAP=M.toDataURL(),NS='http://www.w3.org/2000/svg',defs=document.getElementById('fxdefs');let uid=0;
 const ALPHA={};
-function alphaOf(src){if(ALPHA[src])return ALPHA[src];const im=new Image(),r={ok:false};ALPHA[src]=r;im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);try{r.d=x.getImageData(0,0,c.width,c.height).data;r.w=c.width;r.h=c.height;r.ok=true}catch(e){}};im.src=src;return r}
+function alphaOf(src){if(!src)return {ok:false};if(ALPHA[src])return ALPHA[src];const im=new Image(),r={ok:false};ALPHA[src]=r;im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);try{r.d=x.getImageData(0,0,c.width,c.height).data;r.w=c.width;r.h=c.height;r.ok=true}catch(e){}};im.src=src;return r}
 function solid(b,e){const r=ALPHA[b.dataset.src];if(!r||!r.ok)return true;const q=b.getBoundingClientRect();
  // no dedo (toque) aceita uma folga de ~14px em volta do feltro; no mouse, só em cima do feltro
  const rad=e.pointerType==='touch'||e.pointerType==='pen'?14:0,sx=r.w/q.width,sy=r.h/q.height;
