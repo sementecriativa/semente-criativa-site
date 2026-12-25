@@ -31,17 +31,23 @@
   const vaiRel = () => { const r = document.querySelector('.rel2') || document.getElementById('relatos'); if (r) scrollTo(0, r.getBoundingClientRect().top + scrollY - 80) };
   const conta = () => { const A = document.getAnimations().filter(inf); return A.length + ' infinitas (' + A.filter(ehVar).length + ' de --x/--y/--r, ' + A.filter(a => !naTela(a)).length + ' fora da tela)' };
 
+  const alvo = a => a.effect && a.effect.target;
+  const doCard = a => { const e = alvo(a); return !!(e && e.closest && e.closest('.rel2 .rq')) };
+  const giro = a => { try { return a.effect.getKeyframes().some(k => 'rotate' in k || 'scale' in k) } catch (e) { return false } };
+  const estrela = a => { const e = alvo(a); return !!(e && e.classList && e.classList.contains('spk')) };
   async function roda() {
     document.body.appendChild(P);
-    P.textContent = 'Diagnóstico 2 — ' + (navigator.userAgent.match(/(Firefox|Chrome)\/[\d.]+/) || [''])[0] + '  tela ' + innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio;
+    P.textContent = 'Diagnóstico 3 — ' + (navigator.userAgent.match(/(Firefox|Chrome)\/[\d.]+/) || [''])[0] + '  tela ' + innerWidth + 'x' + innerHeight;
     vaiRel(); await espera(2500); vaiRel(); await espera(1500); vaiRel();
-    log('(quanto mais perto de 60 qps, mais liso)');
-    log(conta());
+    const na = document.getAnimations().filter(a => inf(a) && naTela(a));
+    const grupos = {}; na.forEach(a => { const e = alvo(a); const k = (a.animationName || 'js') + ' em ' + (e ? (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : e.tagName) : '?'); grupos[k] = (grupos[k] || 0) + 1 });
+    log('Na tela: ' + na.length + ' animações infinitas. Maiores grupos:');
+    Object.entries(grupos).sort((a, b) => b[1] - a[1]).slice(0, 6).forEach(([k, v]) => log('   ' + v + 'x ' + k));
     vaiRel(); await testa('1. Normal');
-    para(ehVar); vaiRel(); await testa('2. Sem as flutuações --x/--y/--r'); volta();
-    para(a => !ehVar(a)); vaiRel(); await testa('3. Sem as outras animações infinitas'); volta();
-    para(a => !naTela(a)); vaiRel(); await testa('4. Sem as animações fora da tela'); volta();
-    para(a => ehVar(a) && !naTela(a)); vaiRel(); await testa('5. Sem --x/--y/--r fora da tela'); volta();
+    para(doCard); vaiRel(); await testa('2. Cards dos relatos sem flutuar'); volta();
+    para(a => doCard(a) && giro(a)); vaiRel(); await testa('3. Cards só sobem/descem (sem girar)'); volta();
+    para(estrela); vaiRel(); await testa('4. Sem as estrelinhas do título'); volta();
+    para(a => naTela(a) && !doCard(a) && !estrela(a)); vaiRel(); await testa('5. Sem as outras da tela'); volta();
     para(() => true); vaiRel(); await testa('6. Tudo parado'); volta();
     log('\nPronto. Pode me avisar no chat.');
   }
