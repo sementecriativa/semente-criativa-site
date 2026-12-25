@@ -17,13 +17,9 @@ header button[aria-pressed=true]{background:#B84A12;border-color:#B84A12;color:#
 #palco{position:relative;flex:1;min-height:0;overflow:hidden;background:#24311fd9;animation:qzF .3s ease-out}html.sai #palco{background:#24311f00;transition:background .55s .6s}@keyframes qzF{from{background-color:#24311f00}}#carr{position:fixed;inset:auto 0 45%;text-align:center;color:#fff;font:900 17px Nunito,sans-serif;opacity:0;animation:qzC .3s .9s forwards;pointer-events:none}@keyframes qzC{to{opacity:1}}
 #pop{position:absolute;inset:0;transition:opacity .3s}#pop.sai{opacity:0;pointer-events:none}
 /* câmera: roda, logo e ponteiro crescem juntos */
-#cam{visibility:hidden;position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform,translate,opacity}
+#cam{visibility:hidden;position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
 .somb{position:absolute;left:calc(var(--R)*-.985);top:calc(var(--R)*.015);width:calc(var(--R)*1.97);height:calc(var(--R)*1.97);border-radius:50%;box-shadow:0 3px 4px rgba(20,15,5,.45),0 22px 40px rgba(15,20,8,.5)}
 #giro{position:absolute;left:0;top:var(--R);width:0;height:0;will-change:transform}
-/* camadas separadas: trocar o conteúdo de uma cor não obriga o celular a redesenhar a roleta inteira (piscadas em quadrados) */
-#giro>img{will-change:transform}
-.ct0{will-change:transform}
-.ct0 .mc{will-change:transform}
 #giro>img{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2);max-width:none;display:block}
 #miolo{position:absolute;left:calc(var(--R)*-.17);top:calc(var(--R)*.825);width:calc(var(--R)*.34);max-width:none;z-index:6;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(40,22,8,.5)) drop-shadow(0 9px 12px rgba(40,22,8,.38))}
 #pont{position:absolute;z-index:9;height:var(--ph);top:calc(var(--ph)*-.83);width:calc(var(--ph)*.6905);left:calc(var(--ph)*-.345);max-width:none;transform-origin:50% 34.6%;will-change:transform;pointer-events:none;filter:drop-shadow(0 2px 1.5px rgba(40,22,8,.5)) drop-shadow(0 7px 8px rgba(40,22,8,.35))}
