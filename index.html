@@ -643,7 +643,7 @@ document.querySelectorAll('.rel2 .rlane').forEach((lane,li)=>{
     if(tw){const k=Math.min(1,(now-tw.t0)/480),e=1-Math.pow(1-k,3);x=tw.from+(tw.to-tw.from)*e;if(k>=1)tw=null}
     else if(hold===Infinity&&!onArr&&fi_<0)hold=0;else if(!reduce&&(!hover||ign)&&now>hold&&!document.hidden&&!(window.__relHold&&window.__relHold())){x+=dirs[li]*sp*dt}
     if(sec2.classList.contains('fora')){last=performance.now();setTimeout(()=>requestAnimationFrame(frame),250);return}
-    wrap();if(FFX)boia(now);trk.style.transform=FFX?`translateX(${x}px) rotate(.01deg)`:`translateX(${x}px)`;   /* v136: no Firefox, um giro mínimo evita que a faixa ande "de pixel em pixel" */edgeFx();requestAnimationFrame(frame)}
+    wrap();if(FFX&&!BO){BO=1;cards.forEach(c=>{c.style.animation='none';c.style.translate='';c.style.rotate=''})}   /* v142: no Firefox os cards não flutuam (pedido do Mestre: a fila fica leve) */trk.style.transform=FFX?`translateX(${x}px) rotate(.01deg)`:`translateX(${x}px)`;   /* v136: no Firefox, um giro mínimo evita que a faixa ande "de pixel em pixel" */edgeFx();requestAnimationFrame(frame)}
   requestAnimationFrame(frame);
 });
 const fit=()=>document.querySelectorAll('.rel2 .rqt').forEach(t=>{const p=t.querySelector('p'),nb=t.querySelector('b');nb.style.fontSize='';let nf=parseFloat(getComputedStyle(nb).fontSize),k=0;while(nb.scrollWidth>nb.clientWidth+1&&nf>11&&k++<30){nf-=.4;nb.style.fontSize=nf+'px'}p.style.fontSize='';let fs=parseFloat(getComputedStyle(p).fontSize),n=0;while(t.scrollHeight>t.clientHeight+1&&fs>10&&n++<30){fs-=.4;p.style.fontSize=fs+'px'}});
