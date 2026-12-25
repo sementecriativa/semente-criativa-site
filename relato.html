@@ -77,12 +77,16 @@ function mostra(i){i=Math.max(0,Math.min(REL.length-1,+i||0));const [nome,k,src]
 mostra(Q.get('i'));addEventListener('resize',larg);if(document.fonts)document.fonts.ready.then(larg);
 document.querySelector('.x svg').innerHTML=xsvg(1);
 (function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})();
-if(window.EMB){let s=0;const H=document.documentElement;
+if(window.EMB){let s=0,abreN=0;const H=document.documentElement;
  /* a janela fica pronta e escondida; o site manda qual relato mostrar */
  const reanima=()=>{[document.body,w].forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''})};
  const fecha=()=>{if(s)return;s=1;H.classList.add('sai');setTimeout(()=>parent.postMessage({rl:'fechar'},'*'),230)};
  addEventListener('message',e=>{const d=e.data;if(!d||e.source!==parent)return;
-  if(d.rl==='abre'){mostra(d.i);s=0;H.classList.remove('sai');reanima();setTimeout(()=>document.querySelector('.x').focus({preventScroll:true}),30)}
+  if(d.rl==='abre'){mostra(d.i);s=0;H.classList.remove('sai');
+   /* v132: só aparece depois que a foto, o print e o selo do relato NOVO estiverem prontos (antes aparecia o relato anterior por um instante) */
+   const ims=[...document.querySelectorAll('.win img')].filter(im=>im.getAttribute('src'));const pede=++abreN;
+   Promise.race([Promise.all(ims.map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,1500))]).then(()=>{if(pede!==abreN)return;
+    requestAnimationFrame(()=>{reanima();parent.postMessage({rl:'visivel'},'*');setTimeout(()=>document.querySelector('.x').focus({preventScroll:true}),30)})})}
   if(d.rl==='carrega'){RD.forEach(r=>{if(r.foto)new Image().src='assets/'+r.foto;if(r.print)new Image().src='assets/'+r.print[0]});['o','g','b','y','p'].forEach(c=>new Image().src='assets/rg3'+C+c+'.webp');Object.values(SRCI).forEach(n=>new Image().src='assets/'+n+'.webp');Object.values(PR).forEach(p=>new Image().src=p[0])}});
  document.querySelector('.x').onclick=fecha;document.addEventListener('click',e=>{if(!e.target.closest('.win'))fecha()});document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
  if(!Q.has('pre'))document.querySelector('.x').focus();parent.postMessage({rl:'pronto'},'*')}

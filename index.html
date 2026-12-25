@@ -393,7 +393,7 @@ background:repeating-linear-gradient(90deg,#F08A3C99 0 12px,transparent 12px 24p
   <img class="deco m-dir" src="assets/monte-dir.webp" alt="">
   <button class="deco pz coracao c-feltro" data-k="coracao" data-src="assets/coracao-feltro.webp" style="--img:url(assets/coracao-feltro.webp);--ar:300/281" aria-label="Coração de feltro (aperte para ouvir)"></button>
   <button class="deco pz nuvem" data-k="nuvem" data-src="assets/nuvem-feltro.webp" style="--img:url(assets/nuvem-feltro.webp);--ar:441/315" aria-label="Nuvem de feltro (aperte para ouvir)"></button>
-  <button class="som-btn" id="sbF" type="button" aria-pressed="true" title="Ligar ou desligar o som (arraste para mudar de lugar)"><span class="sbW"><span class="sbBg"></span><span class="sbBall"></span><i class="sbI"></i><i class="sbDv"></i><span class="sbM" aria-hidden="true"></span></span><span class="sr"> Som do site</span></button><script>document.body.appendChild(document.getElementById("sbF"))</script><style>/* aba dupla: som do site (em cima) e música de fundo (embaixo) */
+  <button class="som-btn" id="sbF" type="button" aria-pressed="true" title="Ligar ou desligar o som (arraste para mudar de lugar)"><span class="sbW"><span class="sbBg"></span><span class="sbBall"></span><i class="sbI"></i><i class="sbDv"></i><span class="sbM" aria-hidden="true"></span></span><span class="sr"> Som do site</span></button><script>document.body.appendChild(document.getElementById("sbF"))</script><style>/* v132: aba do som e da música sempre visível, também com qualquer pop-up aberto */#sbF.som-btn{z-index:6000!important}#sbN{z-index:6001!important}</style><script>(function(){/* o diálogo de contato abre numa camada própria do navegador: a aba entra nele enquanto está aberto */const d=document.getElementById('dlg');if(!d)return;const mv=()=>{const a=document.getElementById('sbF'),b=document.getElementById('sbN'),alvo=d.open?d:document.body;[a,b].forEach(e=>{if(e&&e.parentNode!==alvo)alvo.appendChild(e)})};new MutationObserver(mv).observe(d,{attributes:true,attributeFilter:['open']})})()</script><style>/* aba dupla: som do site (em cima) e música de fundo (embaixo) */
 #sbF.som-btn{width:calc(var(--sbs)*var(--tw,1.45));height:calc(var(--sbs)*var(--th,.85))}
 html.t2{--tw:1.55;--th:.70}html.t3{--tw:1.25;--th:.72}
 #sbF .sbBg{background:var(--tbg,url(assets/sb4-tab1.png)) center/100% 100% no-repeat!important}
@@ -2569,7 +2569,7 @@ fc();addEventListener('load',fc);addEventListener('resize',fc);new MutationObser
 /* a janela dos jogos fica pronta e escondida antes do clique; abrir é só mostrar */
 const O=document.documentElement,manda=m=>{try{f.contentWindow.postMessage(m,location.origin==='null'?'*':location.origin)}catch(e){}};
 const trava=on=>{O.style.overflow=on||document.getElementById('qzf')?'hidden':''};
-const prepara=()=>{if(f)return;f=document.createElement('iframe');f.id='pjf';f.title='Detalhes do jogo';f.setAttribute('allow','clipboard-write; web-share');f.src='janela.html?embed=1';document.body.appendChild(f)};
+const prepara=()=>{if(f)return;f=document.createElement('iframe');f.id='pjf';f.title='Detalhes do jogo';f.setAttribute('allow','clipboard-write; web-share');f.src='janela.html?embed=1';document.body.appendChild(f)};window.__prepJanela=prepara;
 const fecha=ja=>{if(!aberta)return;aberta=false;quer=null;{const O2=document.documentElement;O2.classList.remove('qz-atras');if(document.getElementById('qzf'))O2.classList.add('qz-on')}f.classList.remove('on','esp');trava(false);manda({pj:'guarda'});const qz=document.getElementById('qzf');if(qz){if(!ja)qz.contentWindow.focus()}else if(!ja&&ultimo&&ultimo.focus)ultimo.focus({preventScroll:true})};
 const mostra=()=>manda({pj:'abre',id:quer,fundo:f.classList.contains('esp')});   /* a janela troca o jogo escondida e responde 'visivel' */
 const abre=id=>{prepara();aberta=true;quer=id;trava(true);if(pronta)mostra();else f.classList.add('on','esp')};
@@ -2596,9 +2596,9 @@ window.abreQuiz=el=>{if(f)return;ult=el;try{const A=window.AudioContext||window.
  f=document.createElement('iframe');f.id='qzf';f.title='Quiz: encontre seu jogo ideal';f.src='quiz.html';document.body.appendChild(f);O.style.overflow='hidden';f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}})};
 addEventListener('message',e=>{const d=e.data;if(!f||!d||!d.qz||e.source!==f.contentWindow)return;
  /* com o Quiz aberto, o site de trás fica escondido: libera a memória de vídeo do celular para a roleta (evita piscadas) */
- if(d.qz==='pronto')O.classList.add('qz-on');if(d.qz==='saindo')O.classList.remove('qz-on');
+ if(d.qz==='pronto'){O.classList.add('qz-on');window.__prepJanela&&__prepJanela()}if(d.qz==='saindo')O.classList.remove('qz-on');
  /* jogo escolhido no Quiz: a janela abre por cima e o Quiz fica escondido até ela fechar */
- if(d.qz==='jogo'){O.classList.remove('qz-on');O.classList.add('qz-atras')}
+ if(d.qz==='jogo'&&innerWidth<1024){O.classList.remove('qz-on');O.classList.add('qz-atras')}   /* v132: no computador o Quiz continua aparecendo atrás da janela do jogo (pedido do Mestre); no celular e no tablet ele se esconde (memória de vídeo) */
  if(d.qz==='fechar')fechaQuiz(dlg.open);
  if(d.qz==='jogo'&&/^[a-z]+$/.test(d.id))abreProduto(d.id);
  if(d.qz==='contato')contato('Quero criar um jogo personalizado')});
@@ -2687,10 +2687,12 @@ addEventListener('scroll',atualiza,{passive:true});addEventListener('resize',atu
 /* janela do relato pronta e escondida antes do clique: abre na hora */
 let f=null,pronto=false,quer=null,ult=null;
 const cria=()=>{if(f)return;f=document.createElement('iframe');f.id='rlf';f.title='Relato';f.className='esc';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.src='relato.html?embed=1&pre=1';document.body.appendChild(f)};
-const mostra=i=>{f.classList.remove('esc');f.removeAttribute('aria-hidden');f.removeAttribute('tabindex');f.contentWindow.postMessage({rl:'abre',i},'*');try{f.contentWindow.focus()}catch(e){}};
+let espera=0;const revela=()=>{clearTimeout(espera);if(!f.classList.contains('esc'))return;f.classList.remove('esc');f.removeAttribute('aria-hidden');f.removeAttribute('tabindex');try{f.contentWindow.focus()}catch(e){}};
+const mostra=i=>{f.classList.add('esc');f.contentWindow.postMessage({rl:'abre',i},'*');clearTimeout(espera);espera=setTimeout(revela,1800)};   /* v132: a janela só aparece quando avisa 'visivel' (já com o relato novo) */
 window.abreRelato=i=>{i=+i||0;ult=document.activeElement;cria();if(pronto)mostra(i);else quer=i};
 addEventListener('message',e=>{if(!f||e.source!==f.contentWindow||!e.data)return;
  if(e.data.rl==='pronto'){pronto=true;f.contentWindow.postMessage({rl:'carrega'},'*');if(quer!==null){mostra(quer);quer=null}}
+ if(e.data.rl==='visivel')revela();
  if(e.data.rl==='fechar'){f.classList.add('esc');f.setAttribute('aria-hidden','true');f.tabIndex=-1;ult&&ult.focus&&ult.focus({preventScroll:true})}});
 const cedo=()=>setTimeout(cria,1500);if(document.readyState==='complete')cedo();else addEventListener('load',cedo);
 })();</script>
