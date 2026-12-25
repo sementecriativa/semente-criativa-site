@@ -37,7 +37,7 @@
   const estrela = a => { const e = alvo(a); return !!(e && e.classList && e.classList.contains('spk')) };
   async function roda() {
     document.body.appendChild(P);
-    P.textContent = 'Diagnóstico 3 — ' + (navigator.userAgent.match(/(Firefox|Chrome)\/[\d.]+/) || [''])[0] + '  tela ' + innerWidth + 'x' + innerHeight;
+    P.textContent = 'Diagnóstico 4 — ' + (navigator.userAgent.match(/(Firefox|Chrome)\/[\d.]+/) || [''])[0] + '  tela ' + innerWidth + 'x' + innerHeight;
     vaiRel(); await espera(2500); vaiRel(); await espera(1500); vaiRel();
     const na = document.getAnimations().filter(a => inf(a) && naTela(a));
     const grupos = {}; na.forEach(a => { const e = alvo(a); const k = (a.animationName || 'js') + ' em ' + (e ? (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : e.tagName) : '?'); grupos[k] = (grupos[k] || 0) + 1 });
@@ -48,7 +48,9 @@
     para(a => doCard(a) && giro(a)); vaiRel(); await testa('3. Cards só sobem/descem (sem girar)'); volta();
     para(estrela); vaiRel(); await testa('4. Sem as estrelinhas do título'); volta();
     para(a => naTela(a) && !doCard(a) && !estrela(a)); vaiRel(); await testa('5. Sem as outras da tela'); volta();
-    para(() => true); vaiRel(); await testa('6. Tudo parado'); volta();
+    para(a => a.animationName === 'lfA' || (a.__ff && alvo(a) && alvo(a).classList && alvo(a).classList.contains('rtt'))); vaiRel(); await testa('6. Sem o título balançando (.rtt)'); volta();
+    para(a => { const e = alvo(a); return !!(e && e.classList && (e.classList.contains('rarr') || e.classList.contains('pz'))) }); vaiRel(); await testa('7. Sem setas e peças balançando'); volta();
+    para(() => true); vaiRel(); await testa('8. Tudo parado'); volta();
     log('\nPronto. Pode me avisar no chat.');
   }
   if (document.readyState === 'complete') setTimeout(roda, 3000); else addEventListener('load', () => setTimeout(roda, 3000));
