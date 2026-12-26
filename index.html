@@ -2361,7 +2361,7 @@ const opt=()=>{const m=document.documentElement.className.match(/oRg(\d)/);retur
 const felt=new Image();felt.src='assets/rf5.jpg';
 function build(){const m=sec.querySelector('.rhm');if(!m||!felt.complete||!felt.naturalWidth)return false;
  const L=parseFloat(m.style.left),T=parseFloat(m.style.top);Wp=Math.round(parseFloat(m.style.width));Hp=Math.round(parseFloat(m.style.height));if(!Wp||!Hp)return false;
- const mk=new Image();mk.src=(m.style.backgroundImage||'').replace(/^url\(["']?/,'').replace(/["']?\)$/,'').replace('-mat-','-mask-');
+ const mu=(m.style.backgroundImage||'').replace(/^url\(["']?/,'').replace(/["']?\)$/,'').replace('-mat-','-mask-');/* v145: guarda a máscara já baixada (antes, cada tentativa criava uma imagem nova que no celular nunca ficava pronta na hora) */const MK=window.__rgMK||(window.__rgMK={});let mk=MK[mu];if(!mk){mk=MK[mu]=new Image();mk.src=mu}
  if(!mk.complete||!mk.naturalWidth){mk.onload=()=>{ready=false;go()};return false}
  // tela de desenho maior que o buraco: a aba dobrada passa por cima do feltro em volta
  OX=Math.round(Wp*1.1);OY=Math.round(Hp*.7);cv.width=Wp+OX+Math.round(Wp*.08);cv.height=Hp+OY+Math.round(Hp*.5);
@@ -2420,9 +2420,9 @@ function draw(p){const o=opt();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.
  cx.globalCompositeOperation='source-atop';cx.fillStyle=g;cx.fillRect(-BIG,-BIG,2*BIG,2*BIG);cx.restore();
  cx.restore()}
 let raf=0;function tick(){raf=0;const it=window.__rv&&window.__rv.find(i=>i.el.classList.contains('rtf')&&i.el.classList.contains('a'));
- if(window.__rgFail){if(it&&it.__rp){it.__rp=0;try{it.an[0].play()}catch(e){}}return}
+ if(window.__rgFail){cv.style.display='none';if(it&&it.__rp){it.__rp=0;try{it.an[0].play()}catch(e){}}return}
  let ok=false;if(!ready){try{ok=build()}catch(er){window.__rgFail=1;window.__rgInfo='erro: '+(er&&er.name)+' '+(er&&er.message);cv.style.display='none';if(it&&it.__rp){it.__rp=0;try{it.an[0].play()}catch(e){}}return}}
- if(!ready&&!ok){window.__rgInfo='esperando: felt '+felt.complete+'/'+felt.naturalWidth+' rhm '+!!sec.querySelector('.rhm');if(it&&it.an&&it.an[0]&&it.an[0].playState==='running'){it.an[0].pause();it.__rp=1;it.__rt=performance.now()}if(it&&it.__rp&&performance.now()-it.__rt>2500){window.__rgFail=1;window.__rgInfo+=' (desisti)';it.__rp=0;try{it.an[0].play()}catch(e){}return}raf=requestAnimationFrame(tick);return}
+ if(!ready&&!ok){window.__rgInfo='esperando: felt '+felt.complete+'/'+felt.naturalWidth+' rhm '+!!sec.querySelector('.rhm');if(it&&it.an&&it.an[0]&&it.an[0].playState==='running'){it.an[0].pause();it.__rp=1;it.__rt=performance.now()}if(it&&it.__rp&&performance.now()-it.__rt>2500){window.__rgFail=1;window.__rgInfo+=' (desisti)';cv.style.display='none';it.__rp=0;try{it.an[0].play()}catch(e){}return}raf=requestAnimationFrame(tick);return}
  if(ready&&!window.__rgInfo2){window.__rgInfo2=1;window.__rgInfo='pronto'}   /* v143: se o desenho do rasgo ainda não está pronto (Firefox carregando), o rasgo espera em vez de acontecer escondido */
  if(it&&it.__rp){it.__rp=0;try{it.an[0].play()}catch(e){}}
  let p=0;if(it){const a=it.an[0],t=a.effect.getTiming();p=Math.max(0,Math.min(1,((a.currentTime||0)-t.delay)/t.duration))}
