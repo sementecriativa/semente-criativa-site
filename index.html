@@ -2420,11 +2420,11 @@ function draw(p){const o=opt();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.
  cx.globalCompositeOperation='source-atop';cx.fillStyle=g;cx.fillRect(-BIG,-BIG,2*BIG,2*BIG);cx.restore();
  cx.restore()}
 let raf=0;function tick(){raf=0;const it=window.__rv&&window.__rv.find(i=>i.el.classList.contains('rtf')&&i.el.classList.contains('a'));
- if(window.__rgFail){cv.style.display='none';if(it&&it.__rp){it.__rp=0;try{it.an[0].play()}catch(e){}}return}
- let ok=false;if(!ready){try{ok=build()}catch(er){window.__rgFail=1;window.__rgInfo='erro: '+(er&&er.name)+' '+(er&&er.message);cv.style.display='none';if(it&&it.__rp){it.__rp=0;try{it.an[0].play()}catch(e){}}return}}
- if(!ready&&!ok){window.__rgInfo='esperando: felt '+felt.complete+'/'+felt.naturalWidth+' rhm '+!!sec.querySelector('.rhm');if(it&&it.an&&it.an[0]&&it.an[0].playState==='running'){it.an[0].pause();it.__rp=1;it.__rt=performance.now()}if(it&&it.__rp&&performance.now()-it.__rt>2500){window.__rgFail=1;window.__rgInfo+=' (desisti)';cv.style.display='none';it.__rp=0;try{it.an[0].play()}catch(e){}return}raf=requestAnimationFrame(tick);return}
- if(ready&&!window.__rgInfo2){window.__rgInfo2=1;window.__rgInfo='pronto'}   /* v143: se o desenho do rasgo ainda não está pronto (Firefox carregando), o rasgo espera em vez de acontecer escondido */
- if(it&&it.__rp){it.__rp=0;try{it.an[0].play()}catch(e){}}
+ if(window.__rgFail){cv.style.display='none';return}
+ let ok=false;if(!ready){try{ok=build()}catch(er){window.__rgFail=1;window.__rgInfo='erro: '+(er&&er.name)+' '+(er&&er.message);cv.style.display='none';return}}
+ /* v146: o rasgo não é mais pausado esperando o desenho (isso travava a capa em alguns celulares); se o desenho não ficar pronto em 3 s, ele some e os relatos aparecem */
+ if(!ready&&!ok){window.__rgInfo='esperando: felt '+felt.complete+'/'+felt.naturalWidth+' rhm '+!!sec.querySelector('.rhm');if(!window.__rgT0)window.__rgT0=performance.now();if(performance.now()-window.__rgT0>3000){window.__rgFail=1;window.__rgInfo+=' (desisti)';cv.style.display='none';return}raf=requestAnimationFrame(tick);return}
+ window.__rgT0=0;if(ready&&!window.__rgInfo2){window.__rgInfo2=1;window.__rgInfo='pronto'}
  let p=0;if(it){const a=it.an[0],t=a.effect.getTiming();p=Math.max(0,Math.min(1,((a.currentTime||0)-t.delay)/t.duration))}
  const k=opt()+'|'+cv.width;if(Math.abs(p-lastP)>.0005||k!==lastK){draw(p);lastP=p;lastK=k}
  // parado (antes ou depois do rasgo): confere só 4 vezes por segundo, para não pesar
