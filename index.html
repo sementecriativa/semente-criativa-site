@@ -2419,7 +2419,7 @@ function draw(p){const o=opt();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.
  const g=cx.createLinearGradient(fx,fy,fx+nx*Wp*curl,fy+ny*Wp*curl);g.addColorStop(0,'rgba(255,248,235,.55)');g.addColorStop(.35,'rgba(255,248,235,.12)');g.addColorStop(1,'rgba(60,35,15,.12)');
  cx.globalCompositeOperation='source-atop';cx.fillStyle=g;cx.fillRect(-BIG,-BIG,2*BIG,2*BIG);cx.restore();
  cx.restore()}
-let raf=0;function tick(){raf=0;const it=window.__rv&&window.__rv.find(i=>i.el.classList.contains('rtf')&&i.el.classList.contains('a'));
+let raf=0;function tick(){raf=0;/* v147: com "reduzir animações" ligado no aparelho o site não faz o rasgo; então o desenho do feltro nem aparece (antes ficava tampando os relatos) */if(matchMedia('(prefers-reduced-motion: reduce)').matches){cv.style.display='none';window.__rgInfo='sem animações (aparelho)';return}cv.style.display='';const it=window.__rv&&window.__rv.find(i=>i.el.classList.contains('rtf')&&i.el.classList.contains('a'));
  if(window.__rgFail){cv.style.display='none';return}
  let ok=false;if(!ready){try{ok=build()}catch(er){window.__rgFail=1;window.__rgInfo='erro: '+(er&&er.name)+' '+(er&&er.message);cv.style.display='none';return}}
  /* v146: o rasgo não é mais pausado esperando o desenho (isso travava a capa em alguns celulares); se o desenho não ficar pronto em 3 s, ele some e os relatos aparecem */
