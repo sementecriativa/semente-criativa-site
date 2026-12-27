@@ -16,7 +16,7 @@ window.RELATOS=[
   foto:'rel-debora-martins.jpg',print:['print-debora-martins.webp','cel',1080,1282]},
  {nome:'Aline Cardoso',cor:'y',origem:'whatsapp',
   card:'Muito mais do que um livro interativo, é um incentivo para que nossos pequenos participem da rotina de casa.',
-  foto:null,print:['print-aline-cardoso.webp','cel',897,1588]},
+  foto:'rel-aline-cardoso.jpg',print:['print-aline-cardoso.webp','cel',897,1588]},
  {nome:'Tainã Castanho',cor:'p',origem:'whatsapp',
   card:'Recebi produtos maravilhosos, 100% personalizados e pensados para a minha família. Amei e super indico',
   foto:'rel-taina-castanho.jpg',print:['print-taina-castanho.webp','cel',1080,917]}

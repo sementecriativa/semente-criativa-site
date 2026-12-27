@@ -1313,5 +1313,12 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const lb=document.getElementById('lightbox');if(lb&&lb.classList.contains('on'))return;fechar()}});
 })();
 </script><script>(function(){const h=document.documentElement;addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))h.classList.add('tecl')},true);addEventListener('pointerdown',()=>h.classList.remove('tecl'),true)})()</script><script>/* v133: o primeiro toque dentro do pop-up também libera a música do site */(function(){if(parent===window)return;const f=()=>{try{parent.postMessage({toque:1},location.origin==='null'?'*':location.origin)}catch(e){}};['pointerup','keydown'].forEach(v=>addEventListener(v,f,{capture:true,passive:true}))})()</script>
+<script>/* v149: "Tenho interesse" abre o WhatsApp da Cecília com a mensagem pronta (opção B, aprovada pelo Mestre em 26/12/2026) */
+(function(){const ZAP='5511996473791';
+document.addEventListener('click',e=>{const ti=e.target.closest('.acoes .btn.w');if(!ti)return;e.preventDefault();e.stopImmediatePropagation();
+ const n=(typeof P!=='undefined'&&P[cur])?P[cur].nome:'';
+ const t=`Olá, Cecília! Tudo bem? 🌱\n\nConheci o *${n}* no site da Semente Criativa e me encantei! Gostaria de saber como faço para ter o meu.`;
+ const l=document.createElement('a');l.href='https://api.whatsapp.com/send?phone='+ZAP+'&text='+encodeURIComponent(t);l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove()},true);
+})();</script>
 </body>
 </html>

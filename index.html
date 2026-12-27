@@ -559,7 +559,7 @@ background-image:radial-gradient(#ffffff60 2px,transparent 2.5px),var(--noise),l
     <div class="rel-head"><h2><svg class="burst" viewBox="0 0 50 50" aria-hidden="true" style="transform:rotate(-70deg)"><use href="#spark"/></svg><span class="rtx"><span class="rtt fx" data-k=".35" data-fb=".2" data-r="0" data-h="0">Relatos de quem já adquiriu ou criou conosco!</span></span><svg class="burst" viewBox="0 0 50 50" aria-hidden="true" style="transform:rotate(70deg)"><use href="#spark"/></svg></h2></div>
     <div class="rlane o" data-l="0"><button class="rarr prev" data-d="-1" aria-label="Relato anterior"><span class="rbg"></span></button><div class="rv"><div class="rtrk"></div></div><button class="rarr next" data-d="1" aria-label="Próximo relato"><span class="rbg"></span></button></div>
     <div class="rlane v" data-l="1"><button class="rarr prev" data-d="-1" aria-label="Relato anterior"><span class="rbg"></span></button><div class="rv"><div class="rtrk"></div></div><button class="rarr next" data-d="1" aria-label="Próximo relato"><span class="rbg"></span></button></div>
-    <p class="rel-nota">Alguns relatos ainda aguardam a foto e o print originais.</p>
+    <!-- v149: todos os relatos com foto e print reais; aviso retirado -->
   </div>
 </section><style>#opc{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:99999;background:#fffdf7;border:2px solid #E5541B;border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.25);padding:8px 10px;font:700 12.5px/1.2 Nunito,sans-serif;color:#1d2a40;display:flex;flex-direction:column;gap:5px;max-width:calc(100vw - 16px);max-height:70vh;overflow:auto}
 #opc .g{display:flex;gap:4px;align-items:center;flex-wrap:wrap}#opc .g b{min-width:84px}
@@ -1278,24 +1278,9 @@ $$('.cover[data-p]').forEach(b=>b.addEventListener('click',()=>produto(b.dataset
 /* O Quiz fica em quiz.html (pop-up da roleta) */
 
 /* Contato */
-function contato(assunto,prod){
- B.innerHTML=`<h3 id="dlgT">Vamos conversar?</h3>
- <div class="info"><div><span class="i" style="background:#E8701E"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small>${EMAIL}</span></div>
- <a href="https://www.instagram.com/semente_criativa_pedagogia/" target="_blank" rel="noopener"><span class="i" style="background:#E2457E"><svg width="20" height="20"><use href="#ig"/></svg></span><span><small>Instagram</small>@semente_criativa_pedagogia</span></a></div>
- <form id="form" novalidate><div class="two"><label>Seu nome<input id="f-nome" autocomplete="name"></label><label>Seu e-mail<input id="f-email" type="email" autocomplete="email"></label></div>
- <label>Assunto<select id="f-assunto"><option>Quero um jogo do catálogo</option><option>Quero criar um jogo personalizado</option><option>Quero contar minha experiência</option><option>Outra dúvida</option></select></label>
- <label>Mensagem<textarea id="f-msg" placeholder="Conte quem vai brincar e o que vocês gostariam de viver juntos."></textarea></label>
- <button class="btn" type="submit" style="justify-self:start">Preparar mensagem</button><div id="formOut" aria-live="polite"></div></form>`;
- if(assunto)$('#f-assunto').value=assunto;
- if(prod)$('#f-msg').value=`Olá, Cecília! Tenho interesse no ${prod}. `;
- $('#form').addEventListener('submit',ev=>{ev.preventDefault();
-  const n=$('#f-nome').value.trim(),m=$('#f-email').value.trim(),a=$('#f-assunto').value,t=$('#f-msg').value.trim(),out=$('#formOut');
-  if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){out.innerHTML='<div class="ok">Preencha nome, um e-mail válido e a mensagem, por favor.</div>';return}
-  const texto=`${t}\n\n— ${n} (${m})`;
-  out.innerHTML=`<div class="ok">Sua mensagem está pronta! <a href="mailto:${EMAIL}?subject=${encodeURIComponent('[Site] '+a)}&body=${encodeURIComponent(texto)}">Abrir no meu e-mail</a> ou <button type="button" class="link" id="copiar">copiar o texto</button> e enviar para <b>${EMAIL}</b>.</div>`;
-  $('#copiar').addEventListener('click',async e2=>{try{await navigator.clipboard.writeText(`Para: ${EMAIL}\nAssunto: [Site] ${a}\n\n${texto}`);e2.target.textContent='texto copiado ✓'}catch{e2.target.textContent='não foi possível copiar'}});
- });
- abrirDlg();
+function contato(assunto,prod){ /* v149: o site não usa mais a janela de Contato; tudo vai para o WhatsApp da Cecília (mensagem opção B) */
+ const ZAP='5511996473791',t=prod?`Olá, Cecília! Tudo bem? 🌱\n\nConheci o *${prod}* no site da Semente Criativa e me encantei! Gostaria de saber como faço para ter o meu.`:`Olá, Cecília! Tudo bem? 🌱\n\nConheci a Semente Criativa pelo site e gostaria de conversar com você.`;
+ const l=document.createElement('a');l.href='https://api.whatsapp.com/send?phone='+ZAP+'&text='+encodeURIComponent(t);l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove();
 }
 
 /* Qualquer elemento com data-open abre a janela certa */
