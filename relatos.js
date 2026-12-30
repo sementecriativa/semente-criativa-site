@@ -19,5 +19,8 @@ window.RELATOS=[
   foto:'rel-aline-cardoso.jpg',print:['print-aline-cardoso.webp','cel',897,1588]},
  {nome:'Tainã Castanho',cor:'p',origem:'whatsapp',
   card:'Recebi produtos maravilhosos, 100% personalizados e pensados para a minha família. Amei e super indico',
-  foto:'rel-taina-castanho.jpg',print:['print-taina-castanho.webp','cel',1080,917]}
+  foto:'rel-taina-castanho.jpg',print:['print-taina-castanho.webp','cel',1080,917]},
+ {nome:'Clara Guillardi',cor:'g',origem:'whatsapp',
+  card:'Comprei o jogo da memória da familia e adoramos!!! A cada carta virada, lembramos dos momentos felizes que passamos juntos',
+  foto:'rel-clara-guillardi.jpg',print:['print-clara-guillardi.webp','cel',1080,936]}
 ];
